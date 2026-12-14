@@ -244,6 +244,35 @@ main img {
 
 .lead-box .byline { font-size: 12px; letter-spacing: -.9px; }
 
+.scroll-cue {
+  position: absolute;
+  right: 24px;
+  bottom: 25px;
+  z-index: 7;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  color: #ff9d01;
+  background: #020802;
+  border: 3px solid currentColor;
+  cursor: pointer;
+}
+
+.scroll-cue span {
+  width: 36px;
+  height: 36px;
+  background: currentColor;
+  clip-path: polygon(33.33% 0, 66.67% 0, 66.67% 50%, 100% 50%, 100% 66.67%, 83.33% 66.67%, 83.33% 83.33%, 66.67% 83.33%, 66.67% 100%, 33.33% 100%, 33.33% 83.33%, 16.67% 83.33%, 16.67% 66.67%, 0 66.67%, 0 50%, 33.33% 50%);
+}
+
+.scroll-cue:is(:hover, :focus-visible) { color: white; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue span { animation: cue-nudge 1.6s steps(2, end) 3; }
+  @keyframes cue-nudge { 50% { transform: translateY(6px); } }
+}
+
 .issue-bottom {
   position: absolute;
   left: 485px;

@@ -103,6 +103,13 @@ function update() {
     document.body.append(document.querySelector('template').content.cloneNode(true));
     shell = document.querySelector('.scroll-shell');
     sheet = shell.querySelector('main');
+    sheet.querySelector('.scroll-cue').addEventListener('click', () => {
+      sheet.querySelector('.p2-headline').focus({preventScroll: true});
+      sheet.querySelector('.panel-wireframe').scrollIntoView({
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        block: 'start'
+      });
+    });
     setupObserver();
     fit();
   }
