@@ -51,6 +51,10 @@ Serve `site/` directly. The static site uses plain HTML, CSS, JavaScript and loc
 - Open the changed page from its tile and by URL fragment, such as [#contents](http://127.0.0.1:5173/#contents). Check the portrait proportions, article controls, arrow navigation and return to the correct tile. Test Escape, X, backdrop click and browser Back from a grid entry.
 - For shared changes, check all 10 tiles, resize while expanded, and test reduced motion. Walk through Intro → Issue 001 → Cover → Manifesto → grid, then Contents → G.A.S. → grid. Confirm Cover loads its engine and scan only on first activation, pauses on exit and resumes on return. The Chrome checks used temporary scripts outside the project. These steps also work manually.
 
+## Live site
+
+The [live presentation](https://agenc-sp2026.netlify.app/) is hosted on Netlify under And/ Both. The [private GitHub repository](https://github.com/Chromuhlink/AGENC_SP2026) deploys on pushes to `main`. Netlify serves `site/` directly with no build command.
+
 ## Design and editorial sources
 
 Start from Amir’s current Figma layout. Match his composition, proportions, typography, artwork and motion direction before exploring alternatives. Use the vault for intent and copy. Its older section inventory predates this board.
