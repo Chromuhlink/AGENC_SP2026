@@ -13,29 +13,35 @@ const layout = [
   ['cover', 'Cover', 2, 0],
   ['manifesto', 'Manifesto', 3, 0],
   ['contents', 'Web of Contents', 4, 0],
-  ['openai', 'OpenAI', 0, 1],
-  ['gas', 'G.A.S.', 4, 1],
-  ['headbangers', 'Headbangers', 1, 1],
-  ['andboth', 'AND/BOTH Studios', 2, 1],
-  ['amir', 'Is Amir Even Online?', 3, 1],
+  ['openai', 'OpenAI', 0, 1, 'Ad'],
+  ['gas', 'G.A.S.', 4, 1, 'Lifestyle Article'],
+  ['headbangers', 'Headbangers', 1, 1, 'Article'],
+  ['andboth', 'AND/BOTH Studios', 2, 1, 'Ad'],
+  ['amir', 'Is Amir Even Online?', 3, 1, 'Feature'],
   ['end', 'End / Back', 0, 2],
 ];
 
-const pages = layout.map(([id, title, column, row]) => {
+const pages = layout.map(([id, title, column, row, category]) => {
   const button = document.createElement('button');
   button.className = 'tile';
-  button.setAttribute('aria-label', 'Open ' + title);
+  const readerTitle = category ? title + ' — ' + category : title;
+  button.setAttribute('aria-label', 'Open ' + readerTitle);
   button.style.left = 104 + column * 260 + 'px';
   button.style.top = 48 + row * 336 + 'px';
 
   const label = document.createElement('span');
   label.textContent = title;
+  if (category) {
+    const subtitle = document.createElement('small');
+    subtitle.textContent = category;
+    label.append(subtitle);
+  }
   button.append(label);
   board.append(button);
 
   const frame = document.createElement('iframe');
   frame.className = 'sheet';
-  frame.title = title;
+  frame.title = readerTitle;
   frame.src = 'pages/' + id + '.html';
   frame.inert = true;
   // A deep link or a live reload can finish loading after the deck transition.
@@ -44,7 +50,7 @@ const pages = layout.map(([id, title, column, row]) => {
   });
   reader.append(frame);
   button.addEventListener('click', () => showPage(id));
-  return {id, title, button, frame};
+  return {id, title: readerTitle, button, frame};
 });
 
 let current = null;
