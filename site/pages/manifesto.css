@@ -1,0 +1,78 @@
+@font-face {
+  font-family: Areal;
+  src: url(../art/manifesto/areal.woff2) format("woff2");
+}
+
+/* Layout V3, frame 1628:59. The parent animates the entire page as one unit. */
+main {
+  position: absolute;
+  inset: 0;
+  width: 1032px;
+  height: 1376px;
+  overflow: hidden;
+  transform-origin: top left;
+  background: white;
+  color: white;
+  user-select: none;
+  touch-action: none;
+}
+
+.art[hidden] { display: none; }
+img { display: block; pointer-events: none; }
+main > img, h1, button, .lines span { position: absolute; }
+.paper { inset: 0; }
+.tag { left: 30px; top: 30px; }
+.number { left: 944px; top: 29px; clip-path: inset(1px 0 6px); }
+h1 { margin: 0; left: 32px; top: 142px; mix-blend-mode: multiply; }
+.rule { left: 45px; top: 281px; }
+.progress { left: 97px; top: 1351px; mask-image: url(../art/manifesto/track.svg); }
+main::after {
+  content: "";
+  position: absolute;
+  left: 156px;
+  top: 1353px;
+  width: 26px;
+  height: 8px;
+  border-radius: 4px;
+  background: #d8f11f;
+  box-shadow: -58px -1px #d8f11fb3;
+}
+
+/* Keep the continuous paragraphs in reading order for assistive technology. */
+article {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lines {
+  font-family: Areal, sans-serif;
+  white-space: pre;
+  pointer-events: none;
+}
+
+button {
+  inset: 0 auto auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button img { position: absolute; }
+.globe {
+  background: radial-gradient(ellipse at 50% 1%, white 3%, #77eaff 15%, #6796ff88 40%, transparent 76%);
+  border-radius: 50%;
+}
+.globe img {
+  border-radius: 50%;
+  mask-image: url(../art/manifesto/globe.svg);
+  mask-size: cover;
+}
+button[aria-pressed="true"] img { opacity: .72; }
+button:hover img, button:focus-visible img { filter: drop-shadow(0 4px 5px #16295daa); }
+button:focus-visible { outline: 3px solid #43ffd0; }
+button:active { cursor: grabbing; z-index: 1; }

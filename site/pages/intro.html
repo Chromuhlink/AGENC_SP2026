@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Intro — AGENC</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="intro.css">
+  <script defer src="page.js"></script>
+  <script defer src="intro.js"></script>
+</head>
+<body>
+  <img class="art" src="../art/intro.png" alt="AGENC">
+  <main id="boot" hidden>
+    <div id="sequence" aria-hidden="true">
+      <canvas width="450" height="600"></canvas>
+      <div class="mark">
+        <img src="../art/boot/a.svg" alt="">
+        <img src="../art/boot/g.svg" alt="">
+        <img src="../art/boot/base.svg" alt="">
+      </div>
+      <div class="disc">
+        <img class="chrome" src="../art/boot/chrome.png" alt="">
+        <img class="usb" src="../art/boot/usb.svg" alt="">
+      </div>
+      <div class="arrow"><img src="../art/boot/arrow.svg" alt=""></div>
+      <img class="query" src="../art/boot/question.svg" alt="">
+      <div class="loading">
+        <img src="../art/boot/loading.png" alt="">
+        <img src="../art/boot/loading.png" alt="">
+        <img src="../art/boot/loading.png" alt="">
+      </div>
+    </div>
+    <button id="skip" aria-label="Skip to issue selection"></button>
+    <section id="memory" aria-label="Issue Memory" hidden>
+      <button id="replay" aria-label="Replay startup" title="Replay startup">↻</button>
+      <img class="heading" src="../art/boot/memory.png" alt="Issue Memory">
+      <img class="size" src="../art/boot/size.png" alt="252 mb.">
+      <img class="name" src="../art/boot/premiere.png" alt="Issue 001 Premiere">
+      <a class="issue hotspot" href="cover.html" aria-label="Open Issue 001 Premiere">
+        <img class="glow" src="../art/boot/glow.svg" alt="">
+        <span class="card">
+          <img class="figure" src="../art/boot/glyph.png" alt="">
+          <img class="number" src="../art/boot/number.png" alt="">
+        </span>
+      </a>
+      <button class="unknown" aria-label="Unavailable issue" aria-disabled="true" title="Unavailable">
+        <img src="../art/boot/question.svg" alt="">
+      </button>
+      <button class="unknown" aria-label="Unavailable issue" aria-disabled="true" title="Unavailable">
+        <img src="../art/boot/question.svg" alt="">
+      </button>
+    </section>
+  </main>
+</body>
+</html>

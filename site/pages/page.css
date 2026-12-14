@@ -1,0 +1,34 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: white;
+}
+
+body.scrollable {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scrollable .art {
+  height: auto;
+}
+
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+}
+
+.hotspot:hover, .hotspot:focus-visible {
+  outline: 3px solid #ff267c;
+  outline-offset: 2px;
+}

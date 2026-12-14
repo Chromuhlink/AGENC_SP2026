@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="144.5" height="192.5" viewBox="0 0 144.5 192.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="question-mark">
+<g id="upper-depth">
+<path id="Vector" d="M96.5 0.5L120.5 24.5V48.5L96.5 24.5V0.5Z" fill="#D3D8E2"/>
+<path id="Vector_2" d="M120.5 24.5L144.5 48.5V96.5L120.5 72.5V24.5Z" fill="#D3D8E2"/>
+<path id="Vector_3" d="M96.5 72.5L120.5 96.5V120.5L96.5 96.5V72.5Z" fill="#D3D8E2"/>
+<path id="Vector_4" d="M72.5 96.5L96.5 120.5V144.5L72.5 120.5V96.5Z" fill="#D3D8E2"/>
+<path id="Vector_5" d="M48.5 24.5L72.5 48.5V72.5L48.5 48.5V24.5Z" fill="#D3D8E2"/>
+<path id="Vector_6" d="M48.5 24.5H72.5L96.5 48.5H72.5L48.5 24.5Z" fill="#A6AEBC"/>
+<path id="Vector_7" d="M0.5 48.5H48.5L72.5 72.5H24.5L0.5 48.5Z" fill="#A6AEBC"/>
+<path id="Vector_8" d="M96.5 72.5H120.5L144.5 96.5H120.5L96.5 72.5Z" fill="#A6AEBC"/>
+<path id="Vector_9" d="M72.5 96.5H96.5L120.5 120.5H96.5L72.5 96.5Z" fill="#A6AEBC"/>
+<path id="Vector_10" d="M48.5 120.5H72.5L96.5 144.5H72.5L48.5 120.5Z" fill="#A6AEBC"/>
+</g>
+<path id="upper-front" d="M24.5 0.5H96.5V24.5H120.5V72.5H96.5V96.5H72.5V120.5H48.5V72.5H72.5V24.5H48.5V48.5H0.5V24.5H24.5V0.5Z" fill="white" stroke="#D3D8E2"/>
+<g id="dot">
+<path id="Vector_11" d="M72.5 144.5L96.5 168.5V192.5L72.5 168.5V144.5Z" fill="#D3D8E2"/>
+<path id="Vector_12" d="M48.5 168.5H72.5L96.5 192.5H72.5L48.5 168.5Z" fill="#A6AEBC"/>
+<path id="Vector_13" d="M48.5 144.5H72.5V168.5H48.5V144.5Z" fill="white" stroke="#D3D8E2"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Headbangers — AGENC</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="headbangers.css">
+  <script defer src="headbangers.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <img class="art" src="../art/headbangers/poster.webp" alt="Headbangers">
+  <template>
+    <main hidden aria-label="Headbangers — Music Hardware">
+      <h1 class="sr-only">Headbangers</h1>
+      <img class="tag" src="../art/headbangers/tag.png" alt="AGENC" width="90" height="30">
+      <img class="number-top" src="../art/headbangers/number-top.png" alt="006" width="62" height="37">
+      <aside class="copy-slot">
+        <p>Stylish headphones have made a huge comeback and it’s not just what you wear. The tech inside matters too.</p>
+        <p>You can’t be caught wearing some offensive headgear. So here are 5 pieces we think you’ll love.</p>
+        <footer>– AMIR GAMBLE</footer>
+      </aside>
+
+      <section class="ipod" aria-label="iPod headphone showcase">
+        <img class="ipod-body" src="../art/headbangers/ipod.webp" alt="" width="946" height="1257">
+
+        <div class="screen" aria-live="polite">
+          <div class="screen-track">
+            <div class="screen-pane screen-menu" aria-label="Headphones list">
+              <div class="menu-pane">
+                <div class="screen-bar">Headphones we love</div>
+                <div class="menu-list" role="listbox" aria-label="Headphones we love">
+                  <div class="menu-highlight" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="preview-pane" role="button" tabindex="-1" aria-label="Open selected headphone details"></div>
+            </div>
+
+            <div class="screen-pane screen-detail" aria-label="Headphone details" inert>
+              <button class="screen-bar screen-bar-back" type="button" aria-label="Back to headphones list">Headphones we love</button>
+              <div class="detail-art"></div>
+              <div class="detail-info">
+                <h2 class="detail-title">NOTHING 1-A</h2>
+                <p class="detail-copy">Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.</p>
+              </div>
+              <div class="scrubber" role="slider" tabindex="0" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="27">
+                <div class="scrubber-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel" role="group" aria-label="iPod click wheel. Drag around the ring or scroll to browse headphones, press center to select, or press Menu to go back.">
+          <div class="wheel-ring" aria-hidden="true"></div>
+          <button class="wheel-btn wheel-menu" type="button" data-action="menu" aria-label="Menu or scroll up"></button>
+          <button class="wheel-btn wheel-prev" type="button" data-action="prev" aria-label="Previous headphone"></button>
+          <button class="wheel-btn wheel-next" type="button" data-action="next" aria-label="Next headphone"></button>
+          <button class="wheel-btn wheel-play" type="button" data-action="play" aria-label="Scroll down or play pause"></button>
+          <button class="wheel-center" type="button" data-action="select" aria-label="Select headphone"></button>
+        </div>
+      </section>
+
+      <img class="number-bottom" src="../art/headbangers/number-bottom.png" alt="006" width="62" height="37">
+      <img class="progress" src="../art/headbangers/progress.png" alt="" width="818" height="10">
+
+      <svg class="wire-layer" viewBox="0 0 1032 1376" width="1032" height="1376" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="wordmark-clip">
+            <rect class="wordmark-mask" x="0" y="-12" width="900" height="86" />
+          </clipPath>
+        </defs>
+        <rect class="cord-plug" x="506" y="1253" width="34" height="22" fill="#ffffff" />
+        <g transform="translate(-86.9 109.1)">
+          <path class="cord-path" d="M609.9 1164.9C609.9 1238.4 440.806 1166.9 171.643 1230.9C-40.9775 1281.45 40.1734 1151.37 111.067 1124.86C111.067 1124.86 258.105 1192.66 280.651 975.845C308.834 704.823 161.728 806.744 134.391 680.321C103.617 538.006 35.7497 220.785 158.2 307.791C256.161 377.397 145.791 497.156 243.722 509.808C364.035 525.351 52.1056 238.461 144.109 106.276C201.286 24.127 227.039 -2.39978 228.658 42.7705" stroke="#ffffff" stroke-width="20" stroke-linecap="butt" fill="none" />
+        </g>
+        <g transform="translate(132.56 146.44)" clip-path="url(#wordmark-clip)">
+          <path class="wordmark-path" d="M622.219 0C655.499 0 661.339 14.4805 661.659 22.5605V22.6396H641.819C641.339 21.2789 639.178 14.1602 620.619 14.1602C602.459 14.1602 597.979 22.0002 597.979 30.2402V31.1201C597.979 38.8801 604.059 47.1201 620.459 47.1201C638.139 47.1201 643.499 40.3196 643.499 38.6396V38.4805H620.139V27.2002H662.059V60.5605H650.859C650.619 58.4006 649.499 53.7603 648.459 51.2803C645.899 54.2403 638.219 61.6005 619.819 61.6006H618.139C585.899 61.6005 578.459 43.5997 578.459 31.6797V29.4404C578.459 17.8404 584.539 0 618.779 0H622.219ZM858.883 0C887.042 1.86617e-05 893.442 9.8399 893.442 18.7998V19.6006H874.083C873.683 17.3606 872.483 12.4805 856.883 12.4805H855.603C841.203 12.4805 840.163 15.0406 840.163 17.6006C840.163 20.1604 841.764 22.4797 853.923 22.7197L863.923 22.8799C886.323 23.2799 895.362 28.7206 895.362 40.5605V41.6797C895.362 51.5197 890.402 61.6006 860.482 61.6006H854.963C823.763 61.6006 820.163 48.1603 820.163 40.3203V39.4404H839.603C839.843 43.0405 841.924 48.8799 857.283 48.8799H858.402C874.082 48.8799 875.843 45.7604 875.843 42.5605C875.843 39.1206 874.003 36.9606 860.243 36.5605L850.003 36.3203C827.763 35.6803 820.963 28.1599 820.963 18.8799V18.1602C820.963 9.2802 826.243 9.74769e-05 853.362 0H858.883ZM18.6396 22.7197H58.6396V1.04004H77.2793V60.5605H58.6396V37.1201H18.6396V60.5605H0V1.04004H18.6396V22.7197ZM149.126 14.5605H104.806V23.3604H148.086V36.96H104.806V46.7197H149.926V60.5605H86.4062V1.04004H149.126V14.5605ZM237.896 60.5605H217.815L212.216 49.6797H176.136L170.775 60.5605H151.815L181.896 1.04004H206.056L237.896 60.5605ZM280.611 1.04004C315.091 1.04004 322.611 15.8402 322.611 29.2002V31.6006C322.611 44.4005 315.491 60.5605 280.691 60.5605H241.172V1.04004H280.611ZM379.944 1.04004C396.984 1.04013 401.704 7.59988 401.704 14.6396V15.7598C401.704 23.5198 395.144 26.4804 392.264 27.3604C396.344 28.4004 405.064 31.8403 405.064 42.3203V43.4404C405.064 52.8003 399.704 60.5605 380.424 60.5605H328.984V1.04004H379.944ZM491.255 60.5605H471.175L465.575 49.6797H429.495L424.135 60.5605H405.175L435.255 1.04004H459.415L491.255 60.5605ZM553.331 38.4805V1.04004H571.73V60.5605H553.331L512.931 21.1201V60.5605H494.531V1.04004H515.331L553.331 38.4805ZM733.267 14.5605H688.946V23.3604H732.227V36.96H688.946V46.7197H734.066V60.5605H670.547V1.04004H733.267V14.5605ZM789.797 1.04004C809.637 1.04013 815.637 7.92052 815.637 16.4805V17.4404C815.637 26.0002 808.517 29.2005 804.597 30.4805C810.677 32.2405 815.877 36.4803 815.877 44.1602V52.8799C815.877 57.6796 816.436 59.2001 816.996 60.1602V60.5605H798.036C797.476 59.8405 797.156 58.9598 797.156 56.7998V49.9199C797.156 42.6402 793.956 39.4405 784.757 39.4404H760.437V60.5605H741.797V1.04004H789.797ZM347.624 47.6006H378.344C384.504 47.6006 385.704 44.1598 385.704 41.7598V41.4404C385.704 38.8804 384.504 35.9199 378.344 35.9199H347.624V47.6006ZM259.812 46.2402H279.172C300.292 46.2401 303.092 36.9598 303.092 30.8799V30.4004C303.092 24.3204 300.612 15.1202 279.172 15.1201H259.812V46.2402ZM182.775 36.2402H205.336L193.815 13.9199L182.775 36.2402ZM436.135 36.2402H458.695L447.175 13.9199L436.135 36.2402ZM760.437 26.2402H788.677C794.036 26.2401 796.196 23.6802 796.196 20.4004V20.3203C796.196 17.2004 794.117 14.5606 788.677 14.5605H760.437V26.2402ZM347.624 23.2803H376.744C381.944 23.2802 383.224 20.8803 383.224 18.4805V18.3203C383.224 15.8403 381.944 13.6006 376.744 13.6006H347.624V23.2803Z" fill="#ffffff" />
+        </g>
+      </svg>
+    </main>
+  </template>
+</body>
+</html>

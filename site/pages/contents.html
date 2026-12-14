@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web of Contents — AGENC</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="contents.css">
+  <script defer src="page.js"></script>
+  <script defer src="contents.js"></script>
+</head>
+<body>
+  <img class="art" src="../art/contents/poster.webp" alt="Web of Contents">
+  <template>
+    <main>
+      <img class="tunnel-bg" src="../art/contents/tunnel-bg.webp" alt="" aria-hidden="true">
+
+      <img class="brand-tag" src="../art/amir/tag.png" alt="AGENC">
+      <img class="issue-top" src="../art/contents/number-top.png" alt="003">
+
+      <img class="title-contents" src="../art/contents/title-contents.svg" alt="CONTENTS">
+      <img class="title-webof" src="../art/contents/title-webof.svg" alt="web of">
+
+      <svg class="web-lines" viewBox="0 0 1032 1376" aria-hidden="true"></svg>
+
+      <div class="web-nodes">
+        <!-- Category Hubs (draggable & gently drifting) -->
+        <div class="web-node hub-node" data-node="lifestyle" aria-label="Lifestyle category">
+          <span>LIFESTYLE</span>
+        </div>
+        <div class="web-node hub-node" data-node="music" aria-label="Music category">
+          <span>MUSIC</span>
+        </div>
+        <div class="web-node hub-node" data-node="culture" aria-label="Culture category">
+          <span>Culture</span>
+        </div>
+
+        <!-- Clickable Feature Nodes -->
+        <a class="hotspot web-node feature-node node-amir" data-node="amir" href="amir.html" aria-label="Feature — Is Amir Even Online?">
+          <img class="node-img" src="../art/contents/node-amir.webp" alt="">
+          <span class="node-pill">feature...008</span>
+        </a>
+
+        <a class="hotspot web-node feature-node node-headbangers" data-node="headbangers" href="headbangers.html" aria-label="Music as fashion — Headbangers">
+          <img class="node-img" src="../art/contents/node-headphones.webp" alt="">
+          <span class="node-pill">Music as fashion...006</span>
+        </a>
+
+        <a class="hotspot web-node feature-node node-andboth" data-node="andboth" href="andboth.html" aria-label="AND/BOTH Studios">
+          <span class="node-pill">AND/BOTH Studios...007</span>
+        </a>
+
+        <a class="hotspot web-node feature-node node-gas" data-node="gas" href="gas.html" aria-label="G.A.S. — Choose your Gear">
+          <img class="node-img" src="../art/contents/node-sneaker.webp" alt="">
+          <span class="node-pill">G.A.S...005</span>
+        </a>
+      </div>
+
+      <a class="hotspot back-arrow" href="../index.html" aria-label="Return to grid">
+        <img src="../art/contents/back-arrow.svg" alt="">
+      </a>
+
+      <img class="chrome-track" src="../art/amir/track.svg" alt="" aria-hidden="true">
+      <div class="dash dash-1" aria-hidden="true"></div>
+      <div class="dash dash-2" aria-hidden="true"></div>
+    </main>
+  </template>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* Layout V3 frame 1681:505 + Music Hardware page 1138:4 (1032 x 1376). */
+* { box-sizing: border-box; }
+
+main {
+  position: absolute;
+  inset: 0;
+  width: 1032px;
+  height: 1376px;
+  overflow: hidden;
+  transform-origin: top left;
+  background: #3baedf;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #000;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.art[hidden], main[hidden] { display: none; }
+img { display: block; pointer-events: none; -webkit-user-drag: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tag,
+.number-top,
+.copy-slot,
+.ipod,
+.number-bottom,
+.progress,
+.wire-layer {
+  position: absolute;
+}
+
+.tag { left: 30px; top: 30px; width: 90px; height: 30px; }
+.number-top { left: 944px; top: 29px; width: 62px; height: 37px; }
+@font-face {
+  font-family: ArealMono;
+  src: url(../art/gas/areal-mono.ttf) format("truetype");
+}
+.copy-slot {
+  left: 723px;
+  top: 720px;
+  width: 297px;
+  min-height: 223px;
+  padding: 15px 16px;
+  border-radius: 27px;
+  border: 5px solid #c1d971;
+  background: white;
+  font: 14px/17px ArealMono, monospace;
+  pointer-events: none;
+  z-index: 3;
+}
+.copy-slot p { margin: 0 0 12px; text-wrap: pretty; }
+.copy-slot footer { text-align: right; font-size: 12px; }
+.number-bottom { left: 485px; top: 1320px; width: 62px; height: 37px; z-index: 3; }
+
+.progress {
+  left: 97px;
+  top: 1351px;
+  width: 818px;
+  height: 10px;
+  mask-image: url(../art/headbangers/track.svg);
+  mask-size: 100% 100%;
+  -webkit-mask-image: url(../art/headbangers/track.svg);
+  -webkit-mask-size: 100% 100%;
+  z-index: 2;
+}
+
+.ipod {
+  inset: 0;
+}
+
+.ipod-body {
+  position: absolute;
+  left: 74px;
+  top: 100px;
+  width: 946px;
+  height: 1257px;
+}
+
+/* iPod Classic LCD screen (270..783, 270..660) */
+.screen {
+  position: absolute;
+  left: 270px;
+  top: 270px;
+  width: 513px;
+  height: 390px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.screen-track {
+  display: flex;
+  width: 1026px;
+  height: 390px;
+  transition: transform 240ms cubic-bezier(0.22, 0.86, 0.32, 1);
+  will-change: transform;
+}
+
+.screen.is-detail .screen-track {
+  transform: translateX(-513px);
+}
+
+.screen-pane {
+  position: relative;
+  width: 513px;
+  height: 390px;
+  flex: 0 0 513px;
+  overflow: hidden;
+}
+
+/* Split-screen menu view */
+.screen-menu {
+  display: flex;
+}
+
+.menu-pane {
+  position: relative;
+  width: 263px;
+  height: 390px;
+  background: #ffffff;
+}
+
+.screen-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  background: #d9d9d9;
+  font: 500 17px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #000000;
+  text-align: left;
+  border: 0;
+}
+
+.screen-bar-back {
+  cursor: pointer;
+}
+
+.screen-bar-back:hover {
+  background: #cfcfcf;
+}
+
+.screen-bar-back:focus-visible {
+  outline: 2px solid #3a79ca;
+  outline-offset: -2px;
+}
+
+.menu-list {
+  position: relative;
+  width: 263px;
+  height: 360px;
+}
+
+.menu-highlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 263px;
+  height: 40px;
+  background: #3a79ca;
+  box-shadow: inset 4px -6px 4px 0 rgba(0, 0, 0, 0.13), inset 0 4px 4px 0 rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  transition: transform 140ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.menu-item {
+  position: absolute;
+  left: 0;
+  width: 263px;
+  height: 33px;
+  padding: 7px 10px 0;
+  border: 0;
+  background: transparent;
+  font: 500 20px/1.15 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #000000;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 1;
+  transition: color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-item.is-selected {
+  color: #ffffff;
+}
+
+.menu-item:focus-visible {
+  outline: 2px solid #1664ff;
+  outline-offset: -2px;
+}
+
+/* Right gradient preview pane (533..783, 270..660) */
+.preview-pane {
+  position: relative;
+  width: 250px;
+  height: 390px;
+  background: linear-gradient(180deg, #a899fb 0%, rgba(255, 226, 167, 0.97) 100%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.preview-img {
+  position: absolute;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 180ms ease-out, transform 200ms cubic-bezier(0.22, 0.86, 0.32, 1);
+  will-change: opacity, transform;
+}
+
+.preview-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Full-width detail ("Now Playing") view */
+.screen-detail {
+  background: #ffffff;
+}
+
+.detail-art {
+  position: absolute;
+  inset: 30px 0 0 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.detail-img {
+  position: absolute;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 180ms ease-out, transform 200ms cubic-bezier(0.22, 0.86, 0.32, 1);
+}
+
+.detail-img.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.detail-info {
+  position: absolute;
+  left: 240px;
+  top: 160px;
+  width: 234px;
+  color: #000000;
+}
+
+.detail-title {
+  margin: 0 0 2px;
+  font: 500 20px/1.2 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.detail-copy {
+  margin: 0;
+  font: 300 19px/1.22 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  text-wrap: balance;
+}
+
+/* Glossy iPod progress bar (Figma 314, 616 -> screen-relative 44, 346) */
+.scrubber {
+  position: absolute;
+  left: 44px;
+  top: 346px;
+  width: 391px;
+  height: 14px;
+  background: #a5a5a5;
+  box-shadow: inset 0 4px 4px 0 rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.scrubber:focus-visible {
+  outline: 2px solid #3a79ca;
+  outline-offset: 2px;
+}
+
+.scrubber-fill {
+  width: 27.1%;
+  height: 100%;
+  background: #3a79ca;
+  box-shadow: inset 4px -6px 4px 0 rgba(0, 0, 0, 0.13), inset 0 4px 4px 0 rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+
+/* iPod Classic Click Wheel (centered at 525, 951.5; diameter 383px) */
+.wheel {
+  position: absolute;
+  left: 333.5px;
+  top: 760px;
+  width: 383px;
+  height: 383px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wheel.is-dragging {
+  cursor: grabbing;
+}
+
+.wheel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, transparent 35.5%, rgba(255, 255, 255, 0.12) 36%, rgba(255, 255, 255, 0.05) 98%, transparent 100%);
+  transition: opacity 160ms ease;
+}
+
+.wheel:hover .wheel-ring,
+.wheel.is-dragging .wheel-ring {
+  opacity: 1;
+}
+
+.wheel-btn,
+.wheel-center {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wheel-btn:focus-visible,
+.wheel-center:focus-visible {
+  outline: 3px solid #43ffd0;
+  outline-offset: -3px;
+}
+
+/* Four cardinal click-wheel buttons */
+.wheel-menu { left: 111.5px; top: 8px; width: 160px; height: 96px; border-radius: 80px 80px 24px 24px; }
+.wheel-play { left: 111.5px; bottom: 8px; width: 160px; height: 96px; border-radius: 24px 24px 80px 80px; }
+.wheel-prev { left: 8px; top: 111.5px; width: 96px; height: 160px; border-radius: 80px 24px 24px 80px; }
+.wheel-next { right: 8px; top: 111.5px; width: 96px; height: 160px; border-radius: 24px 80px 80px 24px; }
+
+.wheel-btn.is-pressed {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22), transparent 72%);
+}
+
+/* Center Select button (Figma 456.5, 883 -> wheel-relative 123, 123; 137x137) */
+.wheel-center {
+  left: 123px;
+  top: 123px;
+  width: 137px;
+  height: 137px;
+  border-radius: 50%;
+  transition: background-color 120ms ease, transform 90ms ease;
+}
+
+.wheel-center:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wheel-center:active,
+.wheel-center.is-pressed {
+  background: rgba(0, 0, 0, 0.22);
+  transform: scale(0.97);
+}
+
+/* SVG headphone wire + HEADBANGERS wordmark */
+.wire-layer {
+  left: 0;
+  top: 0;
+  width: 1032px;
+  height: 1376px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cord-plug {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.wordmark-mask {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-track,
+  .menu-highlight,
+  .menu-item,
+  .preview-img,
+  .detail-img,
+  .wheel-ring,
+  .wheel-center {
+    transition: none;
+  }
+}
