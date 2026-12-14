@@ -2,7 +2,7 @@
 import {
   AppBase, AppOptions, Asset, CameraComponentSystem, CameraFrame, Color, Entity,
   GSplatComponentSystem, GSplatHandler, PIXELFORMAT_RGBA16F, PIXELFORMAT_RGBA32F,
-  RenderComponentSystem, TextureHandler, TONEMAP_NEUTRAL, createGraphicsDevice
+  RenderComponentSystem, TextureHandler, TONEMAP_NEUTRAL, Vec3, createGraphicsDevice
 } from '../vendor/cover-engine.js';
 
 function loadScan(app, name, url) {
@@ -84,6 +84,32 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
   let resumeAfter = 0;
   let active = false;
 
+  const calloutAnchors = (config.callouts || []).map(item => ({
+    id: item.id,
+    world: new Vec3(
+      focus.x + item.anchor[0],
+      focus.y + item.anchor[1],
+      focus.z + item.anchor[2]
+    )
+  }));
+  const screenTmp = new Vec3();
+
+  function projectCallouts() {
+    if (!config.onProject || calloutAnchors.length === 0) return;
+    const cw = canvas.clientWidth || canvas.width || 1;
+    const ch = canvas.clientHeight || canvas.height || 1;
+    const projected = calloutAnchors.map(a => {
+      camera.camera.worldToScreen(a.world, screenTmp);
+      return {
+        id: a.id,
+        nx: screenTmp.x / cw,
+        ny: screenTmp.y / ch,
+        visible: screenTmp.z > 0
+      };
+    });
+    config.onProject(projected);
+  }
+
   function positionCamera() {
     const horizontal = radius * Math.cos(pitch);
     camera.setPosition(
@@ -92,6 +118,7 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
       focus.z + Math.cos(yaw) * horizontal
     );
     camera.lookAt(focus);
+    projectCallouts();
   }
 
   // Orbit on horizontal/vertical drag without hijacking page scroll wheel.
@@ -127,6 +154,7 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
     }
   }
   app.on('frameend', reveal);
+  app.on('frameend', projectCallouts);
 
   positionCamera();
   app.start();

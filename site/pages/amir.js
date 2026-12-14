@@ -2,6 +2,95 @@
 
 const PAGE_WIDTH = 1032;
 const PAGE_HEIGHT = 3400;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// ============================================================================
+// EDITABLE GARMENT ATTRIBUTES FOR BOTH 3D SCANS (splat-fashion callouts)
+// Update title, brand, and detail with the exact piece names for each look.
+// ============================================================================
+const LOOK_CALLOUTS = {
+  hero: [
+    {
+      id: 'h-jacket',
+      title: 'Washed Hooded Jacket',
+      brand: 'ANTITHESIS',
+      detail: 'Heavyweight waxed denim',
+      side: 'right',
+      shelfX: 706,
+      shelfEnd: 990,
+      shelfY: 256,
+      anchor: [0.02, 0.17, 0.03]
+    },
+    {
+      id: 'h-pants',
+      title: 'Technical Cargo Pants',
+      brand: 'ANTITHESIS',
+      detail: 'Articulated dark twill',
+      side: 'left',
+      shelfX: 44,
+      shelfEnd: 298,
+      shelfY: 598,
+      anchor: [-0.03, -0.18, 0.02]
+    },
+    {
+      id: 'h-shoes',
+      title: 'Trail Sneakers',
+      brand: 'ARCHIVE',
+      detail: 'Low-profile lugged sole',
+      side: 'right',
+      shelfX: 706,
+      shelfEnd: 990,
+      shelfY: 796,
+      anchor: [0.03, -0.43, 0.04]
+    }
+  ],
+  second: [
+    {
+      id: 's-head',
+      title: 'Printed Headscarf',
+      brand: 'STYLING',
+      detail: 'Green patterned cotton',
+      side: 'left',
+      shelfX: 16,
+      shelfEnd: 188,
+      shelfY: 130,
+      anchor: [0.0, 0.42, 0.0]
+    },
+    {
+      id: 's-coat',
+      title: 'Brown Overcoat',
+      brand: 'ANTITHESIS',
+      detail: 'Hooded fleece & shell',
+      side: 'right',
+      shelfX: 386,
+      shelfEnd: 560,
+      shelfY: 162,
+      anchor: [0.04, 0.14, 0.04]
+    },
+    {
+      id: 's-bottom',
+      title: 'Wide Trousers',
+      brand: 'ANTITHESIS',
+      detail: 'Pleated charcoal',
+      side: 'left',
+      shelfX: 16,
+      shelfEnd: 188,
+      shelfY: 468,
+      anchor: [-0.03, -0.16, 0.02]
+    },
+    {
+      id: 's-shoes',
+      title: 'Leather Derbies',
+      brand: 'ARCHIVE',
+      detail: 'Ribbed crew socks',
+      side: 'left',
+      shelfX: 16,
+      shelfEnd: 188,
+      shelfY: 618,
+      anchor: [0.02, -0.41, 0.03]
+    }
+  ]
+};
 
 let active = false;
 let shell;
@@ -9,6 +98,7 @@ let sheet;
 let observer;
 let loading;
 let viewers = [];
+let matrixRain = null;
 const inView = new WeakMap();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -20,11 +110,196 @@ function fit() {
   sheet.style.transform = 'scale(' + scale + ')';
 }
 
+// ---------- Live Matrix Glyph Rain (Panel 1 Hero Background) ----------
+function createMatrixRain(canvas) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:.*+-<>';
+  const fontSize = 14;
+  const colW = 10;
+  const cols = Math.ceil(W / colW);
+  const rows = H / fontSize;
+
+  const drops = Array.from({length: cols}, (_, i) => ({
+    y: -10 + ((i * 7.3) % (rows + 14)) + Math.random() * 4,
+    speed: 0.34 + Math.random() * 0.56,
+    bright: Math.random() > 0.32
+  }));
+
+  let rafId = 0;
+  let lastTick = 0;
+  let running = false;
+
+  function stepFrame() {
+    ctx.fillStyle = 'rgba(2, 9, 2, 0.085)';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font = '700 ' + fontSize + 'px "MS Gothic", "Hiragino Sans", "Courier New", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    for (let i = 0; i < cols; i++) {
+      const d = drops[i];
+      const prevRow = Math.floor(d.y);
+      d.y += d.speed;
+      const row = Math.floor(d.y);
+
+      if (row !== prevRow) {
+        const x = i * colW + colW * 0.5;
+        const py = row * fontSize;
+        const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+
+        // Draw vivid Matrix green body glyph right behind the lead head
+        if (row > 0) {
+          const prevCh = glyphs[Math.floor(Math.random() * glyphs.length)];
+          ctx.fillStyle = d.bright ? '#27f256' : '#13a836';
+          ctx.fillText(prevCh, x, (row - 1) * fontSize);
+        }
+
+        // Bright phosphor white-green lead glyph
+        ctx.fillStyle = d.bright ? '#dcffe4' : '#6bff8f';
+        ctx.fillText(ch, x, py);
+
+        if (py > H + fontSize * 2 && Math.random() > 0.88) {
+          d.y = -Math.random() * 10;
+          d.speed = 0.34 + Math.random() * 0.56;
+          d.bright = Math.random() > 0.28;
+        }
+      }
+    }
+  }
+
+  // Pre-warm canvas so the Matrix wall is immediately rich on first paint
+  ctx.fillStyle = '#020802';
+  ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 95; i++) stepFrame();
+
+  function loop(now) {
+    if (!running || reducedMotion.matches) {
+      rafId = 0;
+      return;
+    }
+    if (!lastTick || now - lastTick >= 42) {
+      lastTick = now;
+      stepFrame();
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  return {
+    setActive(value) {
+      const shouldRun = Boolean(value) && !reducedMotion.matches;
+      if (running === shouldRun) return;
+      running = shouldRun;
+      if (running) {
+        lastTick = 0;
+        rafId = requestAnimationFrame(loop);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+  };
+}
+
+// ---------- 3D-Projected Fashion Callouts Overlay ----------
+function createCalloutOverlay(svgEl, labelsEl, items, stageRect, theme) {
+  const strokeColor = theme === 'dark' ? 'rgba(17, 17, 17, 0.85)' : 'rgba(255, 255, 255, 0.88)';
+  const ringColor = theme === 'dark' ? 'rgba(17, 17, 17, 0.35)' : 'rgba(255, 255, 255, 0.42)';
+  const dotColor = theme === 'dark' ? '#111111' : '#ffffff';
+
+  const map = new Map();
+  for (const item of items) {
+    const line = document.createElementNS(SVG_NS, 'polyline');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', strokeColor);
+    line.setAttribute('stroke-width', '1.4');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-linejoin', 'round');
+
+    const ring = document.createElementNS(SVG_NS, 'circle');
+    ring.setAttribute('r', '7');
+    ring.setAttribute('fill', 'none');
+    ring.setAttribute('stroke', ringColor);
+    ring.setAttribute('stroke-width', '1.2');
+
+    const dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('r', '3.5');
+    dot.setAttribute('fill', dotColor);
+
+    svgEl.append(line, ring, dot);
+
+    const tag = document.createElement('div');
+    tag.className = 'garment-tag' + (item.side === 'right' ? ' align-right' : '');
+    if (item.side === 'right') {
+      tag.style.left = item.shelfX + 'px';
+      tag.style.width = (item.shelfEnd - item.shelfX) + 'px';
+    } else {
+      tag.style.left = item.shelfX + 'px';
+      tag.style.width = (item.shelfEnd - item.shelfX) + 'px';
+    }
+    tag.style.top = item.shelfY + 'px';
+
+    const row = document.createElement('div');
+    row.className = 'garment-row';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = item.title;
+    const brandSpan = document.createElement('span');
+    brandSpan.className = 'garment-brand';
+    brandSpan.textContent = item.brand;
+    if (item.side === 'left') row.append(brandSpan, nameSpan);
+    else row.append(nameSpan, brandSpan);
+
+    const detail = document.createElement('div');
+    detail.className = 'garment-detail';
+    detail.textContent = item.detail;
+
+    tag.append(row, detail);
+    labelsEl.append(tag);
+
+    map.set(item.id, { item, line, ring, dot, tag });
+  }
+
+  return function updateProjected(projected) {
+    for (const p of projected) {
+      const entry = map.get(p.id);
+      if (!entry) continue;
+      const { item, line, ring, dot } = entry;
+      const ax = stageRect.left + p.nx * stageRect.width;
+      const ay = stageRect.top + p.ny * stageRect.height;
+
+      // Elbow sits on the inner edge of the label shelf (closest to the 3D subject)
+      const elbowX = item.side === 'left' ? item.shelfEnd : item.shelfX;
+      const outerX = item.side === 'left' ? item.shelfX : item.shelfEnd;
+      const sy = item.shelfY;
+
+      const opacity = p.visible ? '1' : '0.25';
+      line.setAttribute('opacity', opacity);
+      ring.setAttribute('opacity', opacity);
+      dot.setAttribute('opacity', opacity);
+
+      line.setAttribute(
+        'points',
+        `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${sy.toFixed(1)} ${outerX.toFixed(1)},${sy.toFixed(1)}`
+      );
+      ring.setAttribute('cx', ax.toFixed(1));
+      ring.setAttribute('cy', ay.toFixed(1));
+      dot.setAttribute('cx', ax.toFixed(1));
+      dot.setAttribute('cy', ay.toFixed(1));
+    }
+  };
+}
+
 function syncViewers() {
   const visible = active && !document.hidden;
   for (const item of viewers) {
     const shouldRun = visible && (inView.get(item.stage) ?? true);
     item.viewer.setActive(shouldRun);
+  }
+  if (matrixRain && sheet) {
+    const heroStage = sheet.querySelector('.hero-scan');
+    matrixRain.setActive(visible && (inView.get(heroStage) ?? true));
   }
 }
 
@@ -34,6 +309,21 @@ function startSplats() {
   const heroCanvas = heroStage.querySelector('canvas');
   const secondStage = sheet.querySelector('.panel3-scan');
   const secondCanvas = secondStage.querySelector('canvas');
+
+  const updateHeroCallouts = createCalloutOverlay(
+    sheet.querySelector('.hero-callouts'),
+    sheet.querySelector('.hero-callout-labels'),
+    LOOK_CALLOUTS.hero,
+    { left: 110, top: 80, width: 840, height: 880 },
+    'light'
+  );
+  const updateSecondCallouts = createCalloutOverlay(
+    sheet.querySelector('.second-callouts'),
+    sheet.querySelector('.second-callout-labels'),
+    LOOK_CALLOUTS.second,
+    { left: 0, top: 8, width: 604, height: 884 },
+    'dark'
+  );
 
   loading = import('./amir-splat.js')
     .then(async module => {
@@ -49,7 +339,9 @@ function startSplats() {
           yaw: 0.42,
           pitch: 0.14,
           radiusMultiplier: 2.75,
-          spinSpeed: 0.22
+          spinSpeed: 0.22,
+          callouts: LOOK_CALLOUTS.hero,
+          onProject: updateHeroCallouts
         }, reducedMotion);
         viewers.push({name: 'hero', stage: heroStage, viewer: heroViewer});
         syncViewers();
@@ -68,7 +360,9 @@ function startSplats() {
           yaw: 3.35,
           pitch: 0.14,
           radiusMultiplier: 3.18,
-          spinSpeed: -0.22
+          spinSpeed: -0.22,
+          callouts: LOOK_CALLOUTS.second,
+          onProject: updateSecondCallouts
         }, reducedMotion);
         viewers.push({name: 'second', stage: secondStage, viewer: secondViewer});
         syncViewers();
@@ -103,6 +397,7 @@ function update() {
     document.body.append(document.querySelector('template').content.cloneNode(true));
     shell = document.querySelector('.scroll-shell');
     sheet = shell.querySelector('main');
+    matrixRain = createMatrixRain(sheet.querySelector('.matrix-rain'));
     sheet.querySelector('.scroll-cue').addEventListener('click', () => {
       sheet.querySelector('.p2-headline').focus({preventScroll: true});
       sheet.querySelector('.panel-wireframe').scrollIntoView({

@@ -7,48 +7,50 @@
 // ============================================================================
 const CREDITS_WAVES = [
   {
-    title: 'CREDITS & CODE',
+    title: 'CREDITS & THANKS',
     items: [
-      { label: 'DIRECTION & DESIGN', text: 'AMIR GAMBLE · CITY TECH COMD',           color: '#ffffff' },
-      { label: 'ADVISOR',            text: 'PROFESSOR DAVIS · SENIOR PROJECT',       color: '#43ffd0' },
-      { label: 'LIVE SITE',          text: 'AGENC-SP2026.NETLIFY.APP',               color: '#ffffff' },
-      { label: 'PROJECT REPO',       text: 'GITHUB.COM/CHROMUHLINK/AGENC_SP2026',    color: '#d8f11f' },
-      { label: 'GLYPH SHADER',       text: 'GITHUB.COM/CHROMUHLINK/GLYPH-RAIN',      color: '#ffffff' },
-      { label: '3D ENGINE',          text: 'PLAYCANVAS/ENGINE · SUPERSPL.AT',        color: '#43ffd0' },
-      { label: 'MOTION',             text: 'GITHUB.COM/GREENSOCK/GSAP',              color: '#ffd1ea' }
+      { label: 'GRAPHIC DESIGN & DIRECTION', text: 'AMIR GAMBLE · CITY TECH COMD',           color: '#ffffff' },
+      { label: 'PHOTO ASSISTING',            text: 'NADIA · FEATURE SHOOT',                  color: '#43ffd0' },
+      { label: 'SPECIAL THANKS & SHOP',      text: 'ANTI-THESIS · 1 RIVINGTON ST NYC',       color: '#ffd1ea' },
+      { label: 'ADVISOR',                    text: 'PROFESSOR DAVIS · SENIOR PROJECT',       color: '#ffffff' },
+      { label: 'LIVE SITE',                  text: 'AGENC-SP2026.NETLIFY.APP',               color: '#d8f11f' },
+      { label: 'PROJECT REPO',               text: 'GITHUB.COM/CHROMUHLINK/AGENC_SP2026',    color: '#ffffff' },
+      { label: 'GLYPH SHADER & 3D',          text: 'GLYPH-RAIN · PLAYCANVAS · SUPERSPL.AT',  color: '#43ffd0' }
     ]
   },
   {
     title: 'INTERACTION & TOOLS',
     items: [
-      { label: 'GALLERY REF',        text: 'TYMPANUS.NET · INFINITE SCROLL GSAP',    color: '#ffffff' },
-      { label: 'TEXT REVEAL',        text: 'TYMPANUS.NET · CHARACTER ANIM #V06',     color: '#43ffd0' },
-      { label: 'MANIFESTO REF',      text: 'SOMNAI-DREAMS · THE EDITORIAL ENGINE',   color: '#ffffff' },
-      { label: 'WEB SPEC',           text: 'GITHUB.COM/WICG/HTML-IN-CANVAS',         color: '#d8f11f' },
-      { label: 'AI TOOLING',         text: 'OPENAI/CODEX · NOUS/HERMES-AGENT',       color: '#ffffff' },
-      { label: 'STUDIO',             text: 'AND/BOTH STUDIOS · BROOKLYN NY',         color: '#ffd1ea' }
+      { label: '3D FASHION CALLOUTS',        text: 'WILLEASTCOTT.GITHUB.IO/SPLAT-FASHION',   color: '#43ffd0' },
+      { label: 'GALLERY & MOTION',           text: 'TYMPANUS.NET · GSAP INFINITE SCROLL',    color: '#ffffff' },
+      { label: 'TEXT REVEAL',                text: 'TYMPANUS.NET · CHARACTER ANIM #V06',     color: '#d8f11f' },
+      { label: 'MANIFESTO REF',              text: 'SOMNAI-DREAMS · THE EDITORIAL ENGINE',   color: '#ffffff' },
+      { label: 'WEB SPEC',                   text: 'GITHUB.COM/WICG/HTML-IN-CANVAS',         color: '#43ffd0' },
+      { label: 'AI TOOLING',                 text: 'OPENAI/CODEX · NOUS/HERMES-AGENT',       color: '#ffffff' },
+      { label: 'STUDIO',                     text: 'AND/BOTH STUDIOS · BROOKLYN NY',         color: '#ffd1ea' }
     ]
   },
   {
     title: 'PUBLICATION AS OBJECT',
     items: [
-      { label: 'DISKMAG',            text: 'SCENEWORLD.ORG · C64 DISKMAG',           color: '#ffffff' },
-      { label: 'CD-ROM ARCHIVE',     text: 'LIBRARY.GAMEHISTORY.ORG · LAUNCH',       color: '#43ffd0' },
-      { label: 'DISC HISTORY',       text: 'TEDIUM.CO · LAUNCH & BLENDER MAGS',      color: '#ffffff' },
-      { label: 'IPAD ERA',           text: 'MEDIASHIFT.ORG · THE DAILY AUTOPSY',     color: '#d8f11f' },
-      { label: 'USB DROPS',          text: 'BLOG.METALABEL.COM · 2025 RELEASES',     color: '#ffffff' },
-      { label: 'SERIAL HARDWARE',    text: 'PANIC.COM/BLOG · PLAYDATE SEASONS',      color: '#ffd1ea' }
+      { label: 'DISKMAG',                    text: 'SCENEWORLD.ORG · C64 DISKMAG',           color: '#ffffff' },
+      { label: 'CD-ROM ARCHIVE',             text: 'LIBRARY.GAMEHISTORY.ORG · LAUNCH',       color: '#43ffd0' },
+      { label: 'DISC HISTORY',               text: 'TEDIUM.CO · LAUNCH & BLENDER MAGS',      color: '#ffffff' },
+      { label: 'IPAD ERA',                   text: 'MEDIASHIFT.ORG · THE DAILY AUTOPSY',     color: '#d8f11f' },
+      { label: 'USB DROPS',                  text: 'BLOG.METALABEL.COM · 2025 RELEASES',     color: '#ffffff' },
+      { label: 'SERIAL HARDWARE',            text: 'PANIC.COM/BLOG · PLAYDATE SEASONS',      color: '#ffd1ea' }
     ]
   },
   {
     title: 'EDITORIAL & AUDIENCE',
     items: [
-      { label: 'DIGITAL ISSUE',      text: 'SLANTED.DE · GUM #14 DIGITAL EDITION',   color: '#ffffff' },
-      { label: 'VISUAL ESSAYS',      text: 'PUDDING.COOL/ABOUT · COLLECTIVE',        color: '#43ffd0' },
-      { label: 'DOCU-GAME',          text: 'DOCUBASE.MIT.EDU · FORT MCMONEY',        color: '#ffffff' },
-      { label: 'WIRED AUDIO',        text: 'CIRCANA.COM · WIRED HEADPHONES',         color: '#d8f11f' },
-      { label: 'RETRO TECH',         text: 'TECHNOLOGYREVIEW.COM · RETRO TECH',      color: '#ffffff' },
-      { label: 'CULTURE REEL',       text: 'INSTAGRAM.COM/REEL/DFODMZBROHZ',         color: '#ffd1ea' }
+      { label: 'SHOP & STYLING',             text: 'ANTITHESIS-STORE.COM · NYC',             color: '#ffd1ea' },
+      { label: 'DIGITAL ISSUE',              text: 'SLANTED.DE · GUM #14 DIGITAL EDITION',   color: '#ffffff' },
+      { label: 'VISUAL ESSAYS',              text: 'PUDDING.COOL/ABOUT · COLLECTIVE',        color: '#43ffd0' },
+      { label: 'DOCU-GAME',                  text: 'DOCUBASE.MIT.EDU · FORT MCMONEY',        color: '#ffffff' },
+      { label: 'WIRED AUDIO',                text: 'CIRCANA.COM · WIRED HEADPHONES',         color: '#d8f11f' },
+      { label: 'RETRO TECH',                 text: 'TECHNOLOGYREVIEW.COM · RETRO TECH',      color: '#ffffff' },
+      { label: 'CULTURE REEL',               text: 'INSTAGRAM.COM/REEL/DFODMZBROHZ',         color: '#43ffd0' }
     ]
   }
 ];

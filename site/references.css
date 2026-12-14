@@ -61,6 +61,27 @@ body.references-page {
   color: #555555;
 }
 
+.credits-note {
+  margin-top: 28px;
+  font: 12px/18px Inter, Arial, sans-serif;
+  color: #222222;
+}
+
+.credits-note h3 {
+  margin: 0 0 8px;
+  font: 600 12px/16px Inter, Arial, sans-serif;
+  color: #444444;
+}
+
+.credits-note p {
+  margin: 0 0 4px;
+}
+
+.credits-note a {
+  color: #1155cc;
+  text-decoration: underline;
+}
+
 .links-grid {
   position: absolute;
   left: 332px;
