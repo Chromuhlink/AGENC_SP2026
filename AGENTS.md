@@ -6,7 +6,7 @@ AGENC is Amir’s USB-based new-media magazine. This site is the interactive pre
 
 1. **Amir chooses the next section.** Follow his latest request. Preserve the existing page interactions. The revised Spatial Deck has ten tiles, including the static AND/BOTH Studios ad.
 2. Open the [working deck](http://127.0.0.1:5173/) and inspect the relevant files before editing. Use Spatial Deck for the overview and Layout V3 for full-size art. Follow the Figma access rules below. Use the vault’s dated Current State and Dev Log for decisions. The November inventory, sprint dates and proposed PDF deck are historical context.
-3. Work within the requested section. Preserve the single-screen board, existing tile positions, nonlinear navigation and working pages. Keep changes local to the page unless the request needs shared behavior. Keep the supplied overview copy in place. The separate Process Book gallery comes last.
+3. Work within the requested section. Preserve the single-screen board, existing tile positions, nonlinear navigation and working pages. Keep changes local to the page unless the request needs shared behavior. Keep the supplied overview copy in place. The Process Book is a separate gallery. The End / Back game rework is pending.
 4. Test the change in the actual deck, including leaving and reopening it. Update this guide and the vault’s Current State and Dev Log after material changes. Record what was verified and any remaining issues. Keep the preview available for Amir.
 
 The working folder is `/Users/chromuh/AGENC_SP2026`. Preserve existing files and edits. The separate `~/Projects/glyph-rain` project is a reference for Cover. The presentation runs entirely from `site/`.
@@ -15,7 +15,7 @@ The working folder is `/Users/chromuh/AGENC_SP2026`. Preserve existing files and
 
 All ten tiles open independent HTML pages. The overview now uses Amir’s project description, manifesto columns and signature. All tiles measure 192 × 256 with right-aligned 18px italic titles and a 7px gap. The reader follows Layout V3 issue numbers. G.A.S. sits at the right edge of the second row but follows OpenAI in the reader.
 
-The latest Spatial Deck drops Like, Save, Delete. The old `apps` and `playstation` files remain on disk for reference. Section 007 uses [AND/BOTH Studios](http://127.0.0.1:5173/#andboth) from Layout V3 frame `1651:2` even though the spatial thumbnail still showed PlayStation. Contents keeps its moving web with a link to the ad. The interview advances to End / Back. Its 010 badge follows Figma. Processbook is a label until the separate gallery is built.
+The latest Spatial Deck drops Like, Save, Delete. The old `apps` and `playstation` files remain on disk for reference. Section 007 uses [AND/BOTH Studios](http://127.0.0.1:5173/#andboth) from Layout V3 frame `1651:2` even though the spatial thumbnail still showed PlayStation. Contents keeps its moving web with a link to the ad. The interview advances to End / Back. Its 010 badge follows Figma. Processbook links to the [separate gallery](http://127.0.0.1:5173/processbook.html).
 
 [Intro](http://127.0.0.1:5173/#intro) uses [Layout V3](https://www.figma.com/design/yE8DHHRgJR4e4c4nK6YheK/AGENC_SP2026?node-id=1628-2) frames `1681:598`, `1681:606`, `1681:631` and `1681:658`. The silent sequence runs automatically after expansion. Click or press Enter to skip, select Issue 001 to open the cover, or use the black square to replay. The two unknown slots are placeholders. Chrome checks covered replay, mid-sequence exit and re-entry, direct links, reduced motion and all 11 tiles through 4K.
 
@@ -36,6 +36,8 @@ The latest Spatial Deck drops Like, Save, Delete. The old `apps` and `playstatio
 [End / Back](http://127.0.0.1:5173/#end) follows [Layout V3 Section 14](https://www.figma.com/design/yE8DHHRgJR4e4c4nK6YheK/AGENC_SP2026?node-id=1681-741). Built in `site/pages/end.html`, `end.css` and `end.js` as a simple Space Invaders credits-destroyer mini-game over the textured slate-blue gradient backdrop with `END/BACK` title, `010` badges, and bottom chrome track. Credits/resources are defined in a single editable `CREDITS_ITEMS` array at the top of `site/pages/end.js` so Amir can paste his final doc entries directly. Move the cyan pixel cannon with mouse/touch or `A`/`D`, click/tap or press `Space` to blast descending credit blocks into pixel particles (without hijacking deck `ArrowLeft`/`ArrowRight`/`Escape`), with `SCORE`, `LEFT`, `REPLAY`, and `GRID ↩` / `END/BACK` return-to-grid controls. Respects `prefers-reduced-motion` and pauses/resets on exit.
 
 All titles come from `layout` in `site/deck.js`. `amir` remains the only scrolling article. Keep the overview and Manifesto fixed.
+
+[Process Book](http://127.0.0.1:5173/processbook.html) follows Spatial Deck frame `1830:378` with 35 images across Sketches, Research / Notes, and Prototypes / Early Versions. Click an image to open the gallery viewer. Arrow keys browse and Escape closes. The narrow layout scrolls. Local WebP thumbnails and larger viewing copies live in `site/art/processbook/`. Project and Process Book share the USB tagline’s brief Autocomplete reveal, inspired by [Codrops variation 06](https://tympanus.net/Demos/TextCharacterAnimations/#v06). The reveal runs once on entry and follows the reduced-motion preference.
 
 ## Preview and verify
 

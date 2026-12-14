@@ -8,11 +8,15 @@
   <link rel="stylesheet" href="deck.css">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="deck.js"></script>
+  <script defer src="autocomplete.js"></script>
 </head>
 <body>
   <main id="board" aria-label="AGENC, Issue 001">
-    <section class="lead" aria-labelledby="project-title">
-      <header><span id="project-title">Project</span><span>Processbook</span></header>
+    <section class="lead" aria-label="About AGENC">
+      <nav class="site-nav" aria-label="Presentation">
+        <a href="index.html" aria-current="page">Project</a>
+        <a href="processbook.html">Processbook</a>
+      </nav>
       <p class="pitch">AGENC is a new-media publication you can’t download.</p>
       <p><strong>For people in their twenties and thirties who grew up online and are tired of it.</strong></p>
       <p>They still buy records, zines, and objects that require a decision. They remember the demo disc and the liner notes. Each issue ships as a USB key inside printed front matter. The app stays empty until the key goes in. We wanted to imagine what a magazine looks like when it refuses the feed.</p>
@@ -20,17 +24,23 @@
     <section class="statement" aria-labelledby="statement-title">
       <div>
         <h2 id="statement-title">Creating Agency with Hypermedia:<br>The New Futurist Manifesto</h2>
-        <p>There is no intersection of Technology, Culture, and Design today. They are blended together, one and the same. At the center of it are humans and building experiences that actually deliver that reality. We believe that in this hypermedia age, the time is now to take back our Agency from the corpos, the state, and anyone who wants to control the creative spirit of humanity. There was a period in the early part of this digital age where we used to dream and then deploy spectacular ideas. But let us avoid the nostalgia of it all.</p>
+        <p>“There is no intersection of Technology, Culture, and Design today. They are blended together, one and the same. At the center of it are humans and building experiences that actually deliver that reality. We believe that in this hypermedia age, the time is now to take back our Agency from the corpos, the state, and anyone who wants to control the creative spirit of humanity. There was a period in the early part of this digital age where we used to dream and then deploy spectacular ideas. But let us avoid the nostalgia of it all.”</p>
       </div>
       <div>
-        <p>Let us produce instead of consume. Technology in the age of social media lies about bringing us together and ultimately fragments us. The creatives, the designers, the writers, the dreamers, and technologists are all scattered about, on our own algorithms, our separate feeds.</p>
-        <p>We don’t see technology as an enemy, but the tool to shape and design the world we want to see. To connect, create, and move freely to express ourselves. We are the conductors of a new creative force, being able to produce anything we can imagine and find new ways to reflect the world we see.</p>
+        <p>“Let us produce instead of consume. Technology in the age of social media lies about bringing us together and ultimately fragments us. The creatives, the designers, the writers, the dreamers, and technologists are all scattered about, on our own algorithms, our separate feeds.</p>
+        <p>We don’t see technology as an enemy, but the tool to shape and design the world we want to see. To connect, create, and move freely to express ourselves. We are the conductors of a new creative force, being able to produce anything we can imagine and find new ways to reflect the world we see.” <cite>– Amir Gamble</cite></p>
       </div>
     </section>
-    <h1 class="signature">
-      <img src="art/wordmark.png" alt="AGENC" width="298" height="77">
-      <img src="art/board/byline.png" alt="by amir gamble" width="151" height="26">
-    </h1>
+    <footer class="signature">
+      <h1><img src="art/wordmark.png" alt="AGENC" width="298" height="77"></h1>
+      <div class="credit">
+        <p>by Amir Gamble</p>
+        <p>Advisor: Professor Davis</p>
+        <p>Advertising</p>
+        <p><a href="mailto:amir.gamble79@stu-mail.cuny.citytech.edu">amir.gamble79@stu-mail.cuny.citytech.edu</a></p>
+      </div>
+      <p class="tagline" data-autocomplete>You wouldn’t<br>download this USB</p>
+    </footer>
   </main>
   <div id="shade" hidden></div>
   <div id="reader">
