@@ -9,7 +9,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Spatial Deck positions. Reader arrows follow Layout V3 issue numbers.
 const layout = [
-  ['intro', 'Intro', 1, 0],
+  ['intro', 'USB / App Loading Screen', 1, 0],
   ['cover', 'Cover', 2, 0],
   ['manifesto', 'Manifesto', 3, 0],
   ['contents', 'Web of Contents', 4, 0],
