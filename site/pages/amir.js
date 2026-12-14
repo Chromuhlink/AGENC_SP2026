@@ -19,7 +19,10 @@ const LOOK_CALLOUTS = {
       shelfX: 44,
       shelfEnd: 356,
       shelfY: 162,
-      anchor: [0.03, 0.36, 0.02]
+      anchor: [0.03, 0.36, 0.02],
+      facingYaw: 0.86,
+      fadeStart: 0.60,
+      fadeEnd: 0.94
     },
     {
       id: 'h-jacket',
@@ -30,7 +33,10 @@ const LOOK_CALLOUTS = {
       shelfX: 684,
       shelfEnd: 990,
       shelfY: 256,
-      anchor: [0.02, 0.14, 0.03]
+      anchor: [0.02, 0.14, 0.03],
+      facingYaw: 0.92,
+      fadeStart: 0.62,
+      fadeEnd: 0.96
     },
     {
       id: 'h-pants',
@@ -41,7 +47,10 @@ const LOOK_CALLOUTS = {
       shelfX: 44,
       shelfEnd: 332,
       shelfY: 598,
-      anchor: [-0.03, -0.18, 0.02]
+      anchor: [-0.03, -0.18, 0.02],
+      facingYaw: 0.84,
+      fadeStart: 0.62,
+      fadeEnd: 0.96
     },
     {
       id: 'h-shoes',
@@ -52,7 +61,10 @@ const LOOK_CALLOUTS = {
       shelfX: 684,
       shelfEnd: 990,
       shelfY: 796,
-      anchor: [0.03, -0.43, 0.04]
+      anchor: [0.03, -0.43, 0.04],
+      facingYaw: 0.90,
+      fadeStart: 0.60,
+      fadeEnd: 0.94
     }
   ],
   second: [
@@ -65,7 +77,10 @@ const LOOK_CALLOUTS = {
       shelfX: 16,
       shelfEnd: 188,
       shelfY: 186,
-      anchor: [-0.01, 0.25, 0.04]
+      anchor: [-0.01, 0.25, 0.04],
+      facingYaw: 3.35,
+      fadeStart: 0.42,
+      fadeEnd: 0.74
     },
     {
       id: 's-coat',
@@ -76,7 +91,10 @@ const LOOK_CALLOUTS = {
       shelfX: 386,
       shelfEnd: 560,
       shelfY: 162,
-      anchor: [-0.11, 0.14, 0.02]
+      anchor: [-0.11, 0.14, 0.02],
+      facingYaw: 3.45,
+      fadeStart: 0.44,
+      fadeEnd: 0.76
     },
     {
       id: 's-bottom',
@@ -87,7 +105,10 @@ const LOOK_CALLOUTS = {
       shelfX: 16,
       shelfEnd: 188,
       shelfY: 468,
-      anchor: [-0.03, -0.16, 0.02]
+      anchor: [-0.03, -0.16, 0.02],
+      facingYaw: 3.30,
+      fadeStart: 0.46,
+      fadeEnd: 0.78
     },
     {
       id: 's-shoes',
@@ -98,7 +119,10 @@ const LOOK_CALLOUTS = {
       shelfX: 16,
       shelfEnd: 188,
       shelfY: 618,
-      anchor: [0.02, -0.45, 0.03]
+      anchor: [0.02, -0.45, 0.03],
+      facingYaw: 3.34,
+      fadeStart: 0.42,
+      fadeEnd: 0.74
     }
   ]
 };
@@ -276,7 +300,7 @@ function createCalloutOverlay(svgEl, labelsEl, items, stageRect, theme) {
     for (const p of projected) {
       const entry = map.get(p.id);
       if (!entry) continue;
-      const { item, line, ring, dot } = entry;
+      const { item, line, ring, dot, tag } = entry;
       const ax = stageRect.left + p.nx * stageRect.width;
       const ay = stageRect.top + p.ny * stageRect.height;
 
@@ -285,19 +309,38 @@ function createCalloutOverlay(svgEl, labelsEl, items, stageRect, theme) {
       const outerX = item.side === 'left' ? item.shelfX : item.shelfEnd;
       const sy = item.shelfY;
 
-      const opacity = p.visible ? '1' : '0.25';
+      // Also fade out if the anchor crosses behind its shelf or leaves the stage
+      let sideGuard = 1;
+      if (item.side === 'left' && ax < elbowX + 14) {
+        sideGuard = Math.max(0, (ax - (elbowX - 18)) / 32);
+      } else if (item.side === 'right' && ax > elbowX - 14) {
+        sideGuard = Math.max(0, ((elbowX + 18) - ax) / 32);
+      }
+      const inBounds = p.nx > 0.04 && p.nx < 0.96 && p.ny > 0.04 && p.ny < 0.96 ? 1 : 0;
+      const alpha = Math.max(0, Math.min(1, (p.alpha ?? (p.visible ? 1 : 0)) * sideGuard * inBounds));
+      const hidden = alpha <= 0.01;
+      const opacity = hidden ? '0' : alpha.toFixed(3);
+      const vis = hidden ? 'hidden' : 'visible';
+
       line.setAttribute('opacity', opacity);
       ring.setAttribute('opacity', opacity);
       dot.setAttribute('opacity', opacity);
+      line.setAttribute('visibility', vis);
+      ring.setAttribute('visibility', vis);
+      dot.setAttribute('visibility', vis);
+      tag.style.opacity = opacity;
+      tag.style.visibility = vis;
 
-      line.setAttribute(
-        'points',
-        `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${sy.toFixed(1)} ${outerX.toFixed(1)},${sy.toFixed(1)}`
-      );
-      ring.setAttribute('cx', ax.toFixed(1));
-      ring.setAttribute('cy', ay.toFixed(1));
-      dot.setAttribute('cx', ax.toFixed(1));
-      dot.setAttribute('cy', ay.toFixed(1));
+      if (!hidden) {
+        line.setAttribute(
+          'points',
+          `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${sy.toFixed(1)} ${outerX.toFixed(1)},${sy.toFixed(1)}`
+        );
+        ring.setAttribute('cx', ax.toFixed(1));
+        ring.setAttribute('cy', ay.toFixed(1));
+        dot.setAttribute('cx', ax.toFixed(1));
+        dot.setAttribute('cy', ay.toFixed(1));
+      }
     }
   };
 }

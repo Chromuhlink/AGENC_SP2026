@@ -74,8 +74,10 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
   frame.bloom.intensity = 0;
   frame.update();
 
-  let yaw = config.yaw ?? 0.4;
-  let pitch = config.pitch ?? 0.14;
+  const defaultYaw = config.yaw ?? 0.4;
+  const defaultPitch = config.pitch ?? 0.14;
+  let yaw = defaultYaw;
+  let pitch = defaultPitch;
   const radius = config.radius ?? (bounds.halfExtents.y * (config.radiusMultiplier ?? 3.1));
   const spinSpeed = config.spinSpeed ?? 0.24;
   const minPitch = config.minPitch ?? -0.35;
@@ -86,6 +88,9 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
 
   const calloutAnchors = (config.callouts || []).map(item => ({
     id: item.id,
+    facingYaw: item.facingYaw ?? defaultYaw,
+    fadeStart: item.fadeStart ?? 0.46,
+    fadeEnd: item.fadeEnd ?? 0.78,
     world: new Vec3(
       focus.x + item.anchor[0],
       focus.y + item.anchor[1],
@@ -94,17 +99,32 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
   }));
   const screenTmp = new Vec3();
 
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function angleDiff(a, b) {
+    return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  }
+
   function projectCallouts() {
     if (!config.onProject || calloutAnchors.length === 0) return;
     const cw = canvas.clientWidth || canvas.width || 1;
     const ch = canvas.clientHeight || canvas.height || 1;
+    const pitchDelta = Math.abs(pitch - defaultPitch);
+    const pitchAlpha = 1 - smoothstep(0.32, 0.56, pitchDelta);
     const projected = calloutAnchors.map(a => {
       camera.camera.worldToScreen(a.world, screenTmp);
+      const yawDelta = angleDiff(yaw, a.facingYaw);
+      const coneAlpha = 1 - smoothstep(a.fadeStart, a.fadeEnd, yawDelta);
+      const alpha = screenTmp.z > 0 ? coneAlpha * pitchAlpha : 0;
       return {
         id: a.id,
         nx: screenTmp.x / cw,
         ny: screenTmp.y / ch,
-        visible: screenTmp.z > 0
+        alpha,
+        visible: alpha > 0.01
       };
     });
     config.onProject(projected);
@@ -118,7 +138,6 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
       focus.z + Math.cos(yaw) * horizontal
     );
     camera.lookAt(focus);
-    projectCallouts();
   }
 
   // Orbit on horizontal/vertical drag without hijacking page scroll wheel.
@@ -172,6 +191,11 @@ export async function createSplatViewer(canvas, config, reducedMotion) {
         cancelAnimationFrame(app.frameRequestId);
         drag = null;
       }
+    },
+    setYaw(nextYaw) {
+      yaw = nextYaw;
+      resumeAfter = performance.now() + 2000;
+      positionCamera();
     },
     getState() {
       return {
