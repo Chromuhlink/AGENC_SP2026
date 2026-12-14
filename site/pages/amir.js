@@ -11,34 +11,45 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const LOOK_CALLOUTS = {
   hero: [
     {
+      id: 'h-hoodie',
+      title: 'HD117K-HL',
+      brand: 'ACRONYM',
+      detail: 'Polartec High Loft insulator · Anti-thesis',
+      side: 'left',
+      shelfX: 44,
+      shelfEnd: 356,
+      shelfY: 162,
+      anchor: [0.03, 0.36, 0.02]
+    },
+    {
       id: 'h-jacket',
-      title: 'Washed Hooded Jacket',
-      brand: 'ANTITHESIS',
-      detail: 'Heavyweight waxed denim',
+      title: 'J137-KI',
+      brand: 'ACRONYM',
+      detail: 'Articulated moleskin jacket · Anti-thesis',
       side: 'right',
-      shelfX: 706,
+      shelfX: 684,
       shelfEnd: 990,
       shelfY: 256,
-      anchor: [0.02, 0.17, 0.03]
+      anchor: [0.02, 0.14, 0.03]
     },
     {
       id: 'h-pants',
-      title: 'Technical Cargo Pants',
-      brand: 'ANTITHESIS',
-      detail: 'Articulated dark twill',
+      title: 'P60-E',
+      brand: 'ACRONYM',
+      detail: 'Encapsulated nylon pant · Anti-thesis',
       side: 'left',
       shelfX: 44,
-      shelfEnd: 298,
+      shelfEnd: 332,
       shelfY: 598,
       anchor: [-0.03, -0.18, 0.02]
     },
     {
       id: 'h-shoes',
-      title: 'Trail Sneakers',
-      brand: 'ARCHIVE',
-      detail: 'Low-profile lugged sole',
+      title: 'XT-6',
+      brand: 'SALOMON',
+      detail: 'Black / Phantom · Anti-thesis',
       side: 'right',
-      shelfX: 706,
+      shelfX: 684,
       shelfEnd: 990,
       shelfY: 796,
       anchor: [0.03, -0.43, 0.04]
@@ -46,32 +57,32 @@ const LOOK_CALLOUTS = {
   ],
   second: [
     {
-      id: 's-head',
-      title: 'Printed Headscarf',
-      brand: 'STYLING',
-      detail: 'Green patterned cotton',
+      id: 's-fleece',
+      title: 'Fleece Hooded Vest',
+      brand: 'GU × EG',
+      detail: 'Dark brown boa fleece',
       side: 'left',
       shelfX: 16,
       shelfEnd: 188,
-      shelfY: 130,
-      anchor: [0.0, 0.42, 0.0]
+      shelfY: 186,
+      anchor: [-0.01, 0.25, 0.04]
     },
     {
       id: 's-coat',
-      title: 'Brown Overcoat',
-      brand: 'ANTITHESIS',
-      detail: 'Hooded fleece & shell',
+      title: 'Padded 2WAY Coat',
+      brand: 'GU × EG',
+      detail: 'Dark brown · 3-layer shell',
       side: 'right',
       shelfX: 386,
       shelfEnd: 560,
       shelfY: 162,
-      anchor: [0.04, 0.14, 0.04]
+      anchor: [-0.11, 0.14, 0.02]
     },
     {
       id: 's-bottom',
       title: 'Wide Trousers',
-      brand: 'ANTITHESIS',
-      detail: 'Pleated charcoal',
+      brand: 'CDGCDG',
+      detail: 'Archive pleated charcoal',
       side: 'left',
       shelfX: 16,
       shelfEnd: 188,
@@ -81,13 +92,13 @@ const LOOK_CALLOUTS = {
     {
       id: 's-shoes',
       title: 'Leather Derbies',
-      brand: 'ARCHIVE',
-      detail: 'Ribbed crew socks',
+      brand: 'ALDEN × EG',
+      detail: 'Black calfskin',
       side: 'left',
       shelfX: 16,
       shelfEnd: 188,
       shelfY: 618,
-      anchor: [0.02, -0.41, 0.03]
+      anchor: [0.02, -0.45, 0.03]
     }
   ]
 };
