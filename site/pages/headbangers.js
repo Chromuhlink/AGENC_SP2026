@@ -6,35 +6,35 @@ const HEADPHONES = [
   {
     name: 'NOTHING 1-A',
     src: '../art/headbangers/nothing.webp',
-    copy: 'Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.',
+    copy: 'Transparent shell, visible screws, nothing to hide. The rare object that shows you its own engineering and still looks expensive doing it.',
     menu: {left: -67, top: 8, width: 382, height: 382},
     detail: {left: 12, top: 48, width: 234, height: 234}
   },
   {
     name: 'Sony WH-1000XM6',
     src: '../art/headbangers/sony.webp',
-    copy: 'Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.',
+    copy: 'The default for a reason. Six generations of silence, a hinge that folds flat, and a case that survives the bottom of a tote.',
     menu: {left: -55, top: 28, width: 360, height: 315},
     detail: {left: 10, top: 63, width: 237, height: 208}
   },
   {
     name: 'AirPods Max',
     src: '../art/headbangers/airpods.webp',
-    copy: 'Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.',
+    copy: 'Aluminum cups, mesh canopy, no logo in sight. The most expensive way to look like you’re not trying.',
     menu: {left: -23, top: 60, width: 278, height: 278},
     detail: {left: 22, top: 63, width: 218, height: 218}
   },
   {
     name: 'Beats 360',
     src: '../art/headbangers/beats.webp',
-    copy: 'Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.',
+    copy: 'The comeback. Warm low end, spatial tricks, and a headband that finally stays put through a whole set.',
     menu: {left: -64, top: 6, width: 378, height: 378},
     detail: {left: 10, top: 30, width: 272, height: 272}
   },
   {
     name: 'MDR-3R USB-C',
     src: '../art/headbangers/mdr.webp',
-    copy: 'Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.',
+    copy: 'Wired, USB-C, no battery to rot in a drawer. Flat response and screws you can actually open.',
     menu: {left: -91, top: 16, width: 428, height: 374},
     detail: {left: -30, top: 30, width: 346, height: 302}
   }
