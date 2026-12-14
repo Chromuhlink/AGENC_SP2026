@@ -12,6 +12,7 @@ const CREDITS_WAVES = [
       { label: 'GRAPHIC DESIGN & DIRECTION', text: 'AMIR GAMBLE · CITY TECH COMD',           color: '#ffffff' },
       { label: 'PHOTO ASSISTING',            text: 'NADIA · FEATURE SHOOT',                  color: '#43ffd0' },
       { label: 'SPECIAL THANKS & SHOP',      text: 'ANTI-THESIS · 1 RIVINGTON ST NYC',       color: '#ffd1ea' },
+      { label: 'OBJECT AS CULTURE',          text: 'USB CLUB · USB.CLUB',                    color: '#d8f11f' },
       { label: 'ADVISOR',                    text: 'PROFESSOR DAVIS · SENIOR PROJECT',       color: '#ffffff' },
       { label: 'LIVE SITE',                  text: 'AGENC-SP2026.NETLIFY.APP',               color: '#d8f11f' },
       { label: 'PROJECT REPO',               text: 'GITHUB.COM/CHROMUHLINK/AGENC_SP2026',    color: '#ffffff' },
