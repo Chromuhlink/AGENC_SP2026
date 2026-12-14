@@ -82,9 +82,9 @@ main img {
 .issue-top {
   position: absolute;
   left: 944px;
-  top: 29px;
+  top: 30px;
   width: 62px;
-  height: 37px;
+  height: 30px;
   z-index: 6;
 }
 
@@ -275,10 +275,10 @@ main img {
 
 .issue-bottom {
   position: absolute;
-  left: 485px;
+  left: 491px;
   top: 1320px;
-  width: 62px;
-  height: 37px;
+  width: 52px;
+  height: 25px;
   z-index: 5;
 }
 

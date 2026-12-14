@@ -20,20 +20,28 @@
       <header class="end-header">
         <a class="hotspot end-title" href="../index.html" aria-label="End / Back — Return to grid">END/BACK</a>
         <div class="hud">
+          <span class="hud-stat">WAVE <strong id="hud-wave">1/4 · CREDITS &amp; CODE</strong></span>
           <span class="hud-stat">SCORE <strong id="hud-score">0000</strong></span>
-          <span class="hud-stat">LEFT <strong id="hud-left">12</strong></span>
-          <button type="button" class="hud-btn" id="btn-reset">REPLAY</button>
-          <a class="hotspot hud-btn hud-back" href="../index.html">GRID ↩</a>
+          <span class="hud-stat">LINES <strong id="hud-left">7</strong></span>
+          <div class="hud-actions">
+            <button type="button" class="hud-btn" id="btn-wave">NEXT WAVE ▸</button>
+            <button type="button" class="hud-btn" id="btn-reset">REPLAY</button>
+            <a class="hotspot hud-btn hud-back" href="../index.html">GRID ↩</a>
+          </div>
         </div>
       </header>
 
       <div class="arcade-wrap">
-        <canvas id="invaders" width="936" height="960" aria-label="Credits Space Invaders mini-game. Move mouse or press A and D to aim, click or press Space to shoot falling credits."></canvas>
+        <canvas id="invaders" width="960" height="980" aria-label="Credits & Resources Space Invaders mini-game. Move mouse or press A and D to aim, click or press Space to blast falling credits piece by piece."></canvas>
+
+        <div class="wave-banner" id="wave-banner" hidden>
+          <span id="wave-banner-text">WAVE 2 // REFERENCES</span>
+        </div>
 
         <div class="overlay" id="game-overlay" hidden>
           <p class="overlay-kicker" id="overlay-kicker">ISSUE 001 // FIN</p>
           <h2 class="overlay-title" id="overlay-title">ALL CREDITS CLEARED</h2>
-          <p class="overlay-score" id="overlay-score">SCORE 1200</p>
+          <p class="overlay-score" id="overlay-score">SCORE 0000</p>
           <div class="overlay-actions">
             <button type="button" class="action-btn primary" id="btn-again">PLAY AGAIN</button>
             <a class="hotspot action-btn" href="../index.html">BACK TO GRID</a>
@@ -41,7 +49,7 @@
         </div>
       </div>
 
-      <p class="controls-hint">MOVE MOUSE OR A / D TO AIM · CLICK OR SPACE TO BLAST CREDITS</p>
+      <p class="controls-hint">MOVE MOUSE OR A / D · HOLD CLICK OR SPACE TO SHRED CREDITS</p>
 
       <img class="issue-bottom" src="../art/end/number-010.png" alt="010">
       <img class="chrome-track" src="../art/amir/track.svg" alt="" aria-hidden="true">

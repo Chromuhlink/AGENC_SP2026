@@ -1,34 +1,67 @@
 'use strict';
 
 // ============================================================================
-// EDITABLE CREDITS & RESOURCES LIST
-// Swap or add { tag, text } entries here from your final credits doc.
+// EDITABLE CREDITS & RESOURCES WAVES
+// Grouped from AGENC_SP2026_DECK Slides 19–20 (REF 01 & REF 02) + project credits.
+// Each line renders as pure floating type and breaks apart letter-by-letter.
 // ============================================================================
-const CREDITS_ITEMS = [
-  { tag: 'CREATOR',   text: 'AMIR GAMBLE' },
-  { tag: 'PROJECT',   text: 'AGENC ISSUE 001' },
-  { tag: 'COURSE',    text: 'CITY TECH COMD' },
-  { tag: 'ADVISOR',   text: 'PROF. DAVIS' },
-  { tag: 'CONCEPT',   text: 'USB NEW MEDIA' },
-  { tag: 'STUDIO',    text: 'KANKRETE / AND-BOTH' },
-  { tag: '3D ENGINE', text: 'PLAYCANVAS GSPLAT' },
-  { tag: 'LAYOUT',    text: 'FIGMA SPATIAL DECK' },
-  { tag: 'TYPE',      text: 'ABC AREAL + PIXELATE' },
-  { tag: 'ARCHIVE',   text: 'PS2 + IPOD + GEAR' },
-  { tag: 'RESOURCES', text: 'ADD DOC LINKS HERE' },
-  { tag: 'FIN',       text: 'THANKS FOR READING' }
+const CREDITS_WAVES = [
+  {
+    title: 'CREDITS & CODE',
+    items: [
+      { label: 'DIRECTION & DESIGN', text: 'AMIR GAMBLE · CITY TECH COMD',           color: '#ffffff' },
+      { label: 'ADVISOR',            text: 'PROFESSOR DAVIS · SENIOR PROJECT',       color: '#43ffd0' },
+      { label: 'LIVE SITE',          text: 'AGENC-SP2026.NETLIFY.APP',               color: '#ffffff' },
+      { label: 'PROJECT REPO',       text: 'GITHUB.COM/CHROMUHLINK/AGENC_SP2026',    color: '#d8f11f' },
+      { label: 'GLYPH SHADER',       text: 'GITHUB.COM/CHROMUHLINK/GLYPH-RAIN',      color: '#ffffff' },
+      { label: '3D ENGINE',          text: 'PLAYCANVAS/ENGINE · SUPERSPL.AT',        color: '#43ffd0' },
+      { label: 'MOTION',             text: 'GITHUB.COM/GREENSOCK/GSAP',              color: '#ffd1ea' }
+    ]
+  },
+  {
+    title: 'INTERACTION & TOOLS',
+    items: [
+      { label: 'GALLERY REF',        text: 'TYMPANUS.NET · INFINITE SCROLL GSAP',    color: '#ffffff' },
+      { label: 'TEXT REVEAL',        text: 'TYMPANUS.NET · CHARACTER ANIM #V06',     color: '#43ffd0' },
+      { label: 'MANIFESTO REF',      text: 'SOMNAI-DREAMS · THE EDITORIAL ENGINE',   color: '#ffffff' },
+      { label: 'WEB SPEC',           text: 'GITHUB.COM/WICG/HTML-IN-CANVAS',         color: '#d8f11f' },
+      { label: 'AI TOOLING',         text: 'OPENAI/CODEX · NOUS/HERMES-AGENT',       color: '#ffffff' },
+      { label: 'STUDIO',             text: 'AND/BOTH STUDIOS · BROOKLYN NY',         color: '#ffd1ea' }
+    ]
+  },
+  {
+    title: 'PUBLICATION AS OBJECT',
+    items: [
+      { label: 'DISKMAG',            text: 'SCENEWORLD.ORG · C64 DISKMAG',           color: '#ffffff' },
+      { label: 'CD-ROM ARCHIVE',     text: 'LIBRARY.GAMEHISTORY.ORG · LAUNCH',       color: '#43ffd0' },
+      { label: 'DISC HISTORY',       text: 'TEDIUM.CO · LAUNCH & BLENDER MAGS',      color: '#ffffff' },
+      { label: 'IPAD ERA',           text: 'MEDIASHIFT.ORG · THE DAILY AUTOPSY',     color: '#d8f11f' },
+      { label: 'USB DROPS',          text: 'BLOG.METALABEL.COM · 2025 RELEASES',     color: '#ffffff' },
+      { label: 'SERIAL HARDWARE',    text: 'PANIC.COM/BLOG · PLAYDATE SEASONS',      color: '#ffd1ea' }
+    ]
+  },
+  {
+    title: 'EDITORIAL & AUDIENCE',
+    items: [
+      { label: 'DIGITAL ISSUE',      text: 'SLANTED.DE · GUM #14 DIGITAL EDITION',   color: '#ffffff' },
+      { label: 'VISUAL ESSAYS',      text: 'PUDDING.COOL/ABOUT · COLLECTIVE',        color: '#43ffd0' },
+      { label: 'DOCU-GAME',          text: 'DOCUBASE.MIT.EDU · FORT MCMONEY',        color: '#ffffff' },
+      { label: 'WIRED AUDIO',        text: 'CIRCANA.COM · WIRED HEADPHONES',         color: '#d8f11f' },
+      { label: 'RETRO TECH',         text: 'TECHNOLOGYREVIEW.COM · RETRO TECH',      color: '#ffffff' },
+      { label: 'CULTURE REEL',       text: 'INSTAGRAM.COM/REEL/DFODMZBROHZ',         color: '#ffd1ea' }
+    ]
+  }
 ];
 
-const W = 936;
-const H = 960;
-const SHIP_Y = H - 58;
-const SHIP_W = 64;
-const SHIP_H = 26;
-const BLOCK_W = 360;
-const BLOCK_H = 44;
-const COLS = 2;
-const COL_GAP = 34;
-const ROW_GAP = 20;
+const W = 960;
+const H = 980;
+const SHIP_Y = H - 56;
+const SHIP_W = 62;
+const LINE_FONT = '700 23px "ABC Areal", "Helvetica Neue", Arial, sans-serif';
+const LABEL_FONT = '400 11px "SF Pixelate", monospace';
+const LINE_H = 32;
+const ROW_STEP = 74;
+const BLAST_RADIUS = 26; // Chips 1-3 adjacent characters per hit so lines break apart in parts
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -36,8 +69,11 @@ let active = false;
 let mainEl;
 let canvas;
 let ctx;
+let waveEl;
 let scoreEl;
 let leftEl;
+let bannerEl;
+let bannerText;
 let overlayEl;
 let overlayKicker;
 let overlayTitle;
@@ -45,16 +81,19 @@ let overlayScore;
 
 let rafId = 0;
 let lastTime = 0;
-let state = 'playing'; // 'playing' | 'won' | 'lost'
+let waveIndex = 0;
+let bannerTimer = 0;
+let state = 'playing'; // 'playing' | 'wave-clear' | 'won' | 'lost'
 let score = 0;
 let shipX = W / 2;
 let keys = { left: false, right: false, fire: false };
 let pointerDown = false;
 let fireCooldown = 0;
 let swarmDir = 1;
-let blocks = [];
+let lines = [];
 let bullets = [];
-let particles = [];
+let shards = [];
+let sparks = [];
 let pops = [];
 
 function fit() {
@@ -64,10 +103,12 @@ function fit() {
 }
 
 function updateHud() {
-  if (!scoreEl || !leftEl) return;
-  const alive = blocks.filter(b => b.alive).length;
+  if (!scoreEl || !leftEl || !waveEl) return;
+  const aliveLines = lines.filter(line => line.chars.some(c => c.alive)).length;
+  const waveTitle = CREDITS_WAVES[waveIndex]?.title || '';
+  waveEl.textContent = (waveIndex + 1) + '/' + CREDITS_WAVES.length + ' · ' + waveTitle;
   scoreEl.textContent = String(score).padStart(4, '0');
-  leftEl.textContent = String(alive);
+  leftEl.textContent = String(aliveLines);
 }
 
 function showOverlay(kicker, title) {
@@ -77,88 +118,176 @@ function showOverlay(kicker, title) {
   overlayEl.hidden = false;
 }
 
-function resetGame() {
-  state = 'playing';
-  score = 0;
-  shipX = W / 2;
-  fireCooldown = 0;
-  swarmDir = 1;
+function buildWave(index) {
+  const wave = CREDITS_WAVES[index];
+  swarmDir = index % 2 === 0 ? 1 : -1;
   bullets = [];
-  particles = [];
-  pops = [];
-  if (overlayEl) overlayEl.hidden = true;
+  ctx.font = LINE_FONT;
 
-  const totalRowW = COLS * BLOCK_W + (COLS - 1) * COL_GAP;
-  const startX = (W - totalRowW) / 2;
-  const startY = 44;
+  const startY = 66;
+  lines = wave.items.map((item, row) => {
+    const text = typeof item === 'string' ? item : item.text;
+    const label = typeof item === 'string' ? '' : (item.label || '');
+    const color = typeof item === 'string' ? '#ffffff' : (item.color || '#ffffff');
 
-  const accents = ['#43ffd0', '#ff9d01', '#ff5ca8', '#d8f11f'];
-  blocks = CREDITS_ITEMS.map((item, idx) => {
-    const col = idx % COLS;
-    const row = Math.floor(idx / COLS);
+    // Measure every character individually so each letter is an independent destructible part
+    const tracking = 1.2;
+    const rawChars = [...text];
+    const measured = rawChars.map(ch => {
+      const w = ch === ' ' ? 11 : Math.max(8, ctx.measureText(ch).width);
+      return { ch, w };
+    });
+    const totalW = measured.reduce((sum, m) => sum + m.w + tracking, -tracking);
+    let cursor = 0;
+    const chars = [];
+    for (const m of measured) {
+      if (m.ch !== ' ') {
+        chars.push({
+          ch: m.ch,
+          ox: cursor,
+          w: m.w,
+          alive: true,
+          joltY: 0,
+          flash: 0
+        });
+      }
+      cursor += m.w + tracking;
+    }
+
+    const baseX = Math.max(42, (W - totalW) / 2);
     return {
-      x: startX + col * (BLOCK_W + COL_GAP),
-      y: startY + row * (BLOCK_H + ROW_GAP),
-      w: BLOCK_W,
-      h: BLOCK_H,
-      tag: item.tag,
-      text: item.text,
-      accent: accents[row % accents.length],
-      alive: true
+      x: baseX,
+      y: startY + row * ROW_STEP,
+      totalW,
+      label,
+      color,
+      chars,
+      cleared: false
     };
   });
+
   updateHud();
   draw();
 }
 
-function blastBlock(block) {
-  block.alive = false;
-  score += 100;
-  updateHud();
+function resetGame() {
+  waveIndex = 0;
+  state = 'playing';
+  score = 0;
+  shipX = W / 2;
+  fireCooldown = 0;
+  bannerTimer = 0;
+  bullets = [];
+  shards = [];
+  sparks = [];
+  pops = [];
+  if (overlayEl) overlayEl.hidden = true;
+  if (bannerEl) bannerEl.hidden = true;
+  buildWave(0);
+}
 
-  const cx = block.x + block.w / 2;
-  const cy = block.y + block.h / 2;
-  pops.push({ x: cx, y: cy, text: '+100', life: 0.75, color: block.accent });
+function hitLineAt(line, impactX, impactY) {
+  let hitCount = 0;
+  for (const c of line.chars) {
+    if (!c.alive) continue;
+    const cx = line.x + c.ox + c.w / 2;
+    const dist = Math.abs(cx - impactX);
+    if (dist <= BLAST_RADIUS) {
+      c.alive = false;
+      hitCount++;
 
-  const count = reducedMotion.matches ? 6 : 18;
-  for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-    const speed = 70 + Math.random() * 210;
-    particles.push({
-      x: cx + (Math.random() - 0.5) * block.w * 0.65,
-      y: cy + (Math.random() - 0.5) * block.h * 0.5,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 40,
-      size: 4 + Math.random() * 5,
-      color: i % 2 === 0 ? block.accent : '#ffffff',
-      life: 0.45 + Math.random() * 0.35
-    });
+      // Launch the blasted character itself as a spinning typographic shard
+      const dir = cx >= impactX ? 1 : -1;
+      shards.push({
+        ch: c.ch,
+        x: cx,
+        y: line.y + LINE_H * 0.55,
+        vx: dir * (70 + Math.random() * 140) + (Math.random() - 0.5) * 60,
+        vy: -90 - Math.random() * 140,
+        rot: 0,
+        vrot: (Math.random() - 0.5) * 11,
+        color: line.color,
+        life: 0.72 + Math.random() * 0.3
+      });
+
+      const sparkCount = reducedMotion.matches ? 2 : 5;
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 60 + Math.random() * 170;
+        sparks.push({
+          x: cx,
+          y: impactY,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 40,
+          size: 3 + Math.random() * 4,
+          color: i % 2 === 0 ? '#d8f11f' : line.color,
+          life: 0.35 + Math.random() * 0.3
+        });
+      }
+    } else if (dist <= BLAST_RADIUS + 46) {
+      // Surviving neighbors feel the blast recoil + brief highlight
+      c.joltY = -9;
+      c.flash = 0.22;
+    }
   }
 
-  if (blocks.every(b => !b.alive)) {
-    state = 'won';
-    showOverlay('ISSUE 001 // CREDITS CLEARED', 'YOU BLASTED THE CREDITS');
+  if (hitCount === 0) return;
+
+  score += hitCount * 25;
+  const remainingInLine = line.chars.some(c => c.alive);
+  if (!remainingInLine && !line.cleared) {
+    line.cleared = true;
+    score += 100;
+    pops.push({ x: impactX, y: line.y, text: '+100', color: '#43ffd0', life: 0.85 });
+  } else {
+    pops.push({ x: impactX, y: line.y + 4, text: '+' + (hitCount * 25), color: '#d8f11f', life: 0.5 });
+  }
+
+  updateHud();
+
+  // Check if entire wave is cleared
+  if (lines.every(l => l.cleared || !l.chars.some(c => c.alive))) {
+    if (waveIndex + 1 < CREDITS_WAVES.length) {
+      state = 'wave-clear';
+      bannerTimer = reducedMotion.matches ? 0.45 : 1.35;
+      const nextWave = CREDITS_WAVES[waveIndex + 1];
+      bannerText.textContent = 'WAVE ' + (waveIndex + 2) + ' // ' + nextWave.title;
+      bannerEl.hidden = false;
+    } else {
+      state = 'won';
+      showOverlay('ISSUE 001 // ALL WAVES CLEARED', 'CREDITS & RESOURCES SHREDDED');
+    }
   }
 }
 
 function shoot() {
   if (state !== 'playing' || fireCooldown > 0) return;
-  bullets.push({ x: shipX, y: SHIP_Y - 18, vy: -760 });
-  fireCooldown = 0.18;
+  bullets.push({ x: shipX, y: SHIP_Y - 18, vy: -920 });
+  fireCooldown = 0.115;
 }
 
 function updateGame(dt) {
   fireCooldown = Math.max(0, fireCooldown - dt);
 
+  if (state === 'wave-clear') {
+    bannerTimer -= dt;
+    if (bannerTimer <= 0) {
+      bannerEl.hidden = true;
+      waveIndex++;
+      state = 'playing';
+      buildWave(waveIndex);
+    }
+  }
+
   if (state === 'playing') {
-    const moveSpeed = 560;
+    const moveSpeed = 620;
     if (keys.left) shipX -= moveSpeed * dt;
     if (keys.right) shipX += moveSpeed * dt;
     shipX = Math.max(SHIP_W / 2 + 16, Math.min(W - SHIP_W / 2 - 16, shipX));
 
     if (keys.fire || pointerDown) shoot();
 
-    // Update bullets and test block hits
+    // Update bullets & test direct hits against surviving characters (not full boxes)
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
       b.y += b.vy * dt;
@@ -166,66 +295,106 @@ function updateGame(dt) {
         bullets.splice(i, 1);
         continue;
       }
-      for (const block of blocks) {
-        if (!block.alive) continue;
-        if (b.x >= block.x && b.x <= block.x + block.w && b.y >= block.y && b.y <= block.y + block.h) {
+
+      let hit = false;
+      for (let li = lines.length - 1; li >= 0; li--) {
+        const line = lines[li];
+        if (line.cleared) continue;
+        if (b.y < line.y - 6 || b.y > line.y + LINE_H + 6) continue;
+
+        const targetChar = line.chars.find(c =>
+          c.alive && b.x >= line.x + c.ox - 6 && b.x <= line.x + c.ox + c.w + 6
+        );
+        if (targetChar) {
           bullets.splice(i, 1);
-          blastBlock(block);
+          hitLineAt(line, b.x, b.y);
+          hit = true;
           break;
         }
       }
+      if (hit) continue;
     }
 
-    // Move remaining credits blocks like Space Invaders (march + step down)
+    // Spring back character jolts and decay hit flashes
+    for (const line of lines) {
+      for (const c of line.chars) {
+        if (!c.alive) continue;
+        if (c.joltY < 0) c.joltY = Math.min(0, c.joltY + 55 * dt);
+        if (c.flash > 0) c.flash = Math.max(0, c.flash - dt);
+      }
+    }
+
+    // March surviving letters side-to-side and step down like Space Invaders
     if (!reducedMotion.matches) {
-      const aliveBlocks = blocks.filter(b => b.alive);
-      if (aliveBlocks.length > 0) {
-        const progress = 1 - aliveBlocks.length / blocks.length;
-        const speedX = 48 + progress * 92;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      let aliveTotal = 0;
+      let totalChars = 0;
+
+      for (const line of lines) {
+        for (const c of line.chars) {
+          totalChars++;
+          if (!c.alive) continue;
+          aliveTotal++;
+          const lx = line.x + c.ox;
+          const rx = lx + c.w;
+          if (lx < minX) minX = lx;
+          if (rx > maxX) maxX = rx;
+          if (line.y + LINE_H > maxY) maxY = line.y + LINE_H;
+        }
+      }
+
+      if (aliveTotal > 0) {
+        const progress = 1 - aliveTotal / Math.max(1, totalChars);
+        const speedX = 36 + progress * 74;
         const stepX = swarmDir * speedX * dt;
 
-        let hitWall = false;
-        for (const block of aliveBlocks) {
-          const nx = block.x + stepX;
-          if (nx < 18 || nx + block.w > W - 18) {
-            hitWall = true;
-            break;
-          }
-        }
-
-        if (hitWall) {
+        if (minX + stepX < 20 || maxX + stepX > W - 20) {
           swarmDir *= -1;
-          const dropY = 26 + progress * 10;
-          for (const block of aliveBlocks) {
-            block.y += dropY;
+          const dropY = 20 + progress * 10;
+          for (const line of lines) {
+            if (!line.cleared) line.y += dropY;
           }
         } else {
-          for (const block of aliveBlocks) {
-            block.x += stepX;
-            block.y += (8 + progress * 10) * dt;
+          for (const line of lines) {
+            if (!line.cleared) {
+              line.x += stepX;
+              line.y += (6.5 + progress * 8) * dt;
+            }
           }
         }
 
-        if (aliveBlocks.some(b => b.y + b.h >= SHIP_Y - 14)) {
+        if (maxY >= SHIP_Y - 18) {
           state = 'lost';
-          showOverlay('CREDITS REACHED THE BASE', 'GAME OVER');
+          showOverlay('THE CREDITS REACHED BASE', 'GAME OVER');
         }
       }
     }
   }
 
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
+  for (let i = shards.length - 1; i >= 0; i--) {
+    const s = shards[i];
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.vy += 460 * dt;
+    s.rot += s.vrot * dt;
+    s.life -= dt;
+    if (s.life <= 0) shards.splice(i, 1);
+  }
+
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
     p.x += p.vx * dt;
     p.y += p.vy * dt;
-    p.vy += 260 * dt;
+    p.vy += 280 * dt;
     p.life -= dt;
-    if (p.life <= 0) particles.splice(i, 1);
+    if (p.life <= 0) sparks.splice(i, 1);
   }
 
   for (let i = pops.length - 1; i >= 0; i--) {
     const pop = pops[i];
-    pop.y -= 42 * dt;
+    pop.y -= 44 * dt;
     pop.life -= dt;
     if (pop.life <= 0) pops.splice(i, 1);
   }
@@ -235,66 +404,74 @@ function draw() {
   if (!ctx) return;
   ctx.clearRect(0, 0, W, H);
 
-  // Faint retro scanline grid inside playfield
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+  // Subtle defense line above the turret
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
   ctx.lineWidth = 1;
-  for (let y = 40; y < H; y += 40) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(W, y);
-    ctx.stroke();
-  }
-
-  // Danger defense line above the turret
-  ctx.strokeStyle = 'rgba(218, 58, 138, 0.45)';
-  ctx.setLineDash([8, 8]);
+  ctx.setLineDash([6, 8]);
   ctx.beginPath();
-  ctx.moveTo(18, SHIP_Y - 14);
-  ctx.lineTo(W - 18, SHIP_Y - 14);
+  ctx.moveTo(16, SHIP_Y - 18);
+  ctx.lineTo(W - 16, SHIP_Y - 18);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Credit Invader blocks
-  for (const block of blocks) {
-    if (!block.alive) continue;
+  // Render pure floating typographic lines (no boxes, no borders)
+  for (const line of lines) {
+    if (line.cleared) continue;
 
-    ctx.fillStyle = 'rgba(28, 34, 52, 0.9)';
-    ctx.fillRect(block.x, block.y, block.w, block.h);
+    // Tiny micro-label above the first surviving glyph
+    const firstAlive = line.chars.find(c => c.alive);
+    if (!firstAlive) continue;
 
-    ctx.strokeStyle = block.accent;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(block.x + 1, block.y + 1, block.w - 2, block.h - 2);
+    if (line.label) {
+      ctx.font = LABEL_FONT;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.56)';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(line.label, line.x + firstAlive.ox, line.y + 1);
+    }
 
-    // Little invader antennae notches
-    ctx.fillStyle = block.accent;
-    ctx.fillRect(block.x + 10, block.y - 4, 8, 4);
-    ctx.fillRect(block.x + block.w - 18, block.y - 4, 8, 4);
-
-    // Tag pill on left
-    ctx.fillStyle = block.accent;
-    ctx.font = '12px "SF Pixelate", monospace';
-    ctx.textBaseline = 'middle';
+    ctx.font = LINE_FONT;
     ctx.textAlign = 'left';
-    ctx.fillText(block.tag, block.x + 12, block.y + block.h / 2 + 1);
+    ctx.textBaseline = 'top';
+    for (const c of line.chars) {
+      if (!c.alive) continue;
+      const gx = line.x + c.ox;
+      const gy = line.y + 4 + c.joltY;
 
-    // Credit text on right
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 18px "ABC Areal", "Helvetica Neue", Arial, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(block.text, block.x + block.w - 14, block.y + block.h / 2 + 1);
+      // Subtle dark shadow keeps bare type crisp on the slate-blue gradient
+      ctx.fillStyle = 'rgba(18, 26, 46, 0.34)';
+      ctx.fillText(c.ch, gx + 1.5, gy + 2);
+
+      ctx.fillStyle = c.flash > 0 ? '#ff69b4' : line.color;
+      ctx.fillText(c.ch, gx, gy);
+    }
+  }
+
+  // Spinning shattered letter fragments
+  ctx.font = LINE_FONT;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const s of shards) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, s.life * 1.4));
+    ctx.translate(s.x, s.y);
+    ctx.rotate(s.rot);
+    ctx.fillStyle = s.color;
+    ctx.fillText(s.ch, 0, 0);
+    ctx.restore();
   }
 
   // Lasers
   for (const b of bullets) {
     ctx.fillStyle = '#d8f11f';
-    ctx.fillRect(b.x - 3, b.y - 16, 6, 20);
+    ctx.fillRect(b.x - 2.5, b.y - 18, 5, 22);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(b.x - 1, b.y - 14, 2, 14);
+    ctx.fillRect(b.x - 1, b.y - 16, 2, 16);
   }
 
-  // Pixel explosion particles
-  for (const p of particles) {
-    ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+  // Pixel sparks
+  for (const p of sparks) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.8));
     ctx.fillStyle = p.color;
     ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
   }
@@ -302,23 +479,23 @@ function draw() {
 
   // Score popups
   for (const pop of pops) {
-    ctx.globalAlpha = Math.max(0, Math.min(1, pop.life * 1.5));
+    ctx.globalAlpha = Math.max(0, Math.min(1, pop.life * 1.6));
     ctx.fillStyle = pop.color;
-    ctx.font = '16px "SF Pixelate", monospace';
+    ctx.font = '14px "SF Pixelate", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(pop.text, pop.x, pop.y);
   }
   ctx.globalAlpha = 1;
 
-  // Player pixel cannon (classic Space Invaders silhouette)
+  // Player pixel cannon
   const sx = shipX;
   const sy = SHIP_Y;
   ctx.fillStyle = '#43ffd0';
-  ctx.fillRect(sx - SHIP_W / 2, sy, SHIP_W, 14);
-  ctx.fillRect(sx - 20, sy - 8, 40, 8);
-  ctx.fillRect(sx - 5, sy - 18, 10, 10);
+  ctx.fillRect(sx - SHIP_W / 2, sy, SHIP_W, 13);
+  ctx.fillRect(sx - 19, sy - 7, 38, 7);
+  ctx.fillRect(sx - 4.5, sy - 17, 9, 10);
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(sx - 2, sy - 16, 4, 6);
+  ctx.fillRect(sx - 2, sy - 15, 4, 6);
 }
 
 function tick(now) {
@@ -361,13 +538,24 @@ function mount() {
   mainEl = document.querySelector('main');
   canvas = mainEl.querySelector('#invaders');
   ctx = canvas.getContext('2d');
+  waveEl = mainEl.querySelector('#hud-wave');
   scoreEl = mainEl.querySelector('#hud-score');
   leftEl = mainEl.querySelector('#hud-left');
+  bannerEl = mainEl.querySelector('#wave-banner');
+  bannerText = mainEl.querySelector('#wave-banner-text');
   overlayEl = mainEl.querySelector('#game-overlay');
   overlayKicker = mainEl.querySelector('#overlay-kicker');
   overlayTitle = mainEl.querySelector('#overlay-title');
   overlayScore = mainEl.querySelector('#overlay-score');
 
+  mainEl.querySelector('#btn-wave').addEventListener('click', () => {
+    state = 'playing';
+    bannerTimer = 0;
+    if (bannerEl) bannerEl.hidden = true;
+    if (overlayEl) overlayEl.hidden = true;
+    waveIndex = (waveIndex + 1) % CREDITS_WAVES.length;
+    buildWave(waveIndex);
+  });
   mainEl.querySelector('#btn-reset').addEventListener('click', resetGame);
   mainEl.querySelector('#btn-again').addEventListener('click', resetGame);
 
@@ -382,11 +570,11 @@ function mount() {
     shipX = Math.max(SHIP_W / 2 + 16, Math.min(W - SHIP_W / 2 - 16, pt.x));
     pointerDown = true;
 
-    // Under reduced motion, allow clicking a credit block directly as well as shooting
+    // Under reduced motion, clicking directly on any part of a line chips away those letters
     if (reducedMotion.matches && state === 'playing') {
-      const hit = blocks.find(b => b.alive && pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h);
-      if (hit) {
-        blastBlock(hit);
+      const hitLine = lines.find(l => !l.cleared && pt.y >= l.y - 8 && pt.y <= l.y + LINE_H + 8);
+      if (hitLine) {
+        hitLineAt(hitLine, pt.x, pt.y);
         draw();
         return;
       }
@@ -409,7 +597,7 @@ function mount() {
       keys.right = true;
     } else if (event.key === ' ' || event.key === 'Spacebar') {
       event.preventDefault();
-      if (state !== 'playing') resetGame();
+      if (state === 'won' || state === 'lost') resetGame();
       else {
         keys.fire = true;
         shoot();
@@ -425,6 +613,13 @@ function mount() {
 
   fit();
   resetGame();
+
+  // Re-measure character widths once ABC Areal finishes loading
+  document.fonts?.ready.then(() => {
+    if (state === 'playing' && score === 0 && waveIndex === 0) {
+      buildWave(0);
+    }
+  });
 }
 
 function update() {

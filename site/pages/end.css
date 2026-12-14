@@ -1,4 +1,4 @@
-/* End / Back — Layout V3 Section 14 (1032 × 1376) + Credits Space Invaders mini-game. */
+/* End / Back — Layout V3 Section 14 (1032 × 1376) + Pure-Type Credits Space Invaders. */
 
 @font-face {
   font-family: "SF Pixelate";
@@ -32,7 +32,7 @@ main img {
   -webkit-user-drag: none;
 }
 
-/* Subtle textured paper/film noise matching Figma Section 14 */
+/* Subtle textured paper/film grain matching Figma Section 14 */
 .bg-grain {
   position: absolute;
   inset: 0;
@@ -47,22 +47,22 @@ main img {
 .issue-top {
   position: absolute;
   left: 944px;
-  top: 29px;
+  top: 30px;
   width: 62px;
-  height: 37px;
+  height: 30px;
   z-index: 6;
 }
 
 .end-header {
   position: absolute;
-  left: 48px;
-  top: 44px;
-  width: 936px;
+  left: 36px;
+  top: 40px;
+  width: 960px;
   z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .end-title {
@@ -70,12 +70,12 @@ main img {
   display: inline-block;
   font-family: "ABC Areal", "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
-  font-size: 112px;
+  font-size: 106px;
   line-height: 0.94;
   letter-spacing: 4px;
   color: #ffffff;
   text-decoration: none;
-  text-shadow: 0 6px 24px rgba(24, 34, 62, 0.35);
+  text-shadow: 0 6px 24px rgba(24, 34, 62, 0.28);
   transition: transform 140ms ease, color 140ms ease;
 }
 
@@ -90,13 +90,12 @@ main img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 18px;
+  padding: 8px 4px;
   box-sizing: border-box;
-  background: rgba(20, 28, 48, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   font-family: "SF Pixelate", monospace;
-  font-size: 16px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -106,16 +105,22 @@ main img {
   margin-left: 6px;
 }
 
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .hud-btn {
   position: relative;
   appearance: none;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 2px;
   color: #ffffff;
   font-family: "SF Pixelate", monospace;
-  font-size: 14px;
-  padding: 6px 14px;
+  font-size: 13px;
+  padding: 5px 12px;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
@@ -129,7 +134,7 @@ main img {
 }
 
 .hud-back {
-  border-color: #da3a8a;
+  border-color: #ff69b4;
 }
 
 .hud-back:hover,
@@ -139,17 +144,14 @@ main img {
   color: #ffffff;
 }
 
+/* Open playfield directly over the slate-blue backdrop (no boxed container) */
 .arcade-wrap {
   position: absolute;
-  left: 48px;
-  top: 238px;
-  width: 936px;
-  height: 960px;
+  left: 36px;
+  top: 222px;
+  width: 960px;
+  height: 980px;
   z-index: 4;
-  border: 2px solid rgba(255, 255, 255, 0.34);
-  border-radius: 4px;
-  background: rgba(16, 23, 41, 0.42);
-  box-shadow: inset 0 0 40px rgba(8, 12, 26, 0.38);
   overflow: hidden;
 }
 
@@ -161,6 +163,30 @@ main img {
   touch-action: none;
 }
 
+.wave-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wave-banner[hidden] {
+  display: none;
+}
+
+.wave-banner span {
+  display: inline-block;
+  font-family: "SF Pixelate", monospace;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: #43ffd0;
+  text-shadow: 0 3px 16px rgba(10, 16, 32, 0.7);
+}
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -169,10 +195,11 @@ main img {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: rgba(15, 22, 40, 0.78);
+  background: rgba(24, 34, 58, 0.68);
   backdrop-filter: blur(4px);
   text-align: center;
   padding: 32px;
+  z-index: 6;
 }
 
 .overlay[hidden] {
@@ -211,7 +238,7 @@ main img {
 .action-btn {
   position: relative;
   appearance: none;
-  background: #3d3d3d;
+  background: rgba(20, 28, 48, 0.75);
   border: 2px solid #ffffff;
   border-radius: 3px;
   color: #ffffff;
@@ -239,24 +266,24 @@ main img {
 
 .controls-hint {
   position: absolute;
-  left: 48px;
-  top: 1218px;
-  width: 936px;
+  left: 36px;
+  top: 1222px;
+  width: 960px;
   margin: 0;
   text-align: center;
   font-family: "SF Pixelate", monospace;
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.78);
   z-index: 5;
 }
 
 .issue-bottom {
   position: absolute;
-  left: 485px;
-  top: 1314px;
-  width: 62px;
-  height: 37px;
+  left: 491px;
+  top: 1320px;
+  width: 52px;
+  height: 25px;
   z-index: 5;
 }
 
