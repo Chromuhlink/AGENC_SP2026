@@ -65,6 +65,29 @@ button:focus-visible {
   font: 17px/19px Areal, Arial, sans-serif;
   text-wrap: balance;
 }
+#board .lead .deck-link-wrap {
+  margin-top: 16px;
+}
+.deck-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #121212;
+  color: #121212;
+  text-decoration: none;
+  font: 13px/1 Areal, Arial, sans-serif;
+  letter-spacing: -.02em;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.deck-link:hover, .deck-link:focus-visible {
+  background: #121212;
+  color: #ffffff;
+}
+.deck-link:focus-visible {
+  outline: 3px solid #1664ff;
+  outline-offset: 3px;
+}
 .statement {
   left: 340px;
   top: 718px;
@@ -289,6 +312,11 @@ button:focus-visible {
 
   .lead p:not(.pitch) {
     max-width: 62ch;
+  }
+
+  .deck-link {
+    padding: 10px 14px;
+    font-size: 14px;
   }
 
   .tiles-grid {
