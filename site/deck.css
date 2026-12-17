@@ -67,6 +67,15 @@ button:focus-visible {
 }
 #board .lead .deck-link-wrap {
   margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.deck-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .deck-link {
   display: inline-flex;
