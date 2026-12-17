@@ -98,22 +98,54 @@ export async function createScan(canvas, motion) {
     camera.lookAt(focus);
   }
 
+  const pointers = new Map();
+  let pinch = null;
+
+  function pointerDistance() {
+    const [a, b] = pointers.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
   canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
-    drag = {x: event.clientX, y: event.clientY, yaw, pitch};
+    pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    if (pointers.size === 1) {
+      pinch = null;
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch};
+    } else if (pointers.size === 2) {
+      drag = null;
+      pinch = {distance: Math.max(1, pointerDistance()), zoom};
+    }
   });
   canvas.addEventListener('pointermove', event => {
-    if (!drag || !canvas.hasPointerCapture(event.pointerId)) return;
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    if (pinch && pointers.size === 2) {
+      const ratio = pointerDistance() / pinch.distance;
+      zoom = Math.max(.82, Math.min(1.65, pinch.zoom * ratio));
+      positionCamera();
+      return;
+    }
+    if (!drag || drag.id !== event.pointerId) return;
     const sensitivity = 5 / canvas.clientWidth;
     yaw = drag.yaw - (event.clientX - drag.x) * sensitivity;
     pitch = Math.max(-.35, Math.min(.85, drag.pitch + (event.clientY - drag.y) * sensitivity * .65));
     positionCamera();
   });
-  canvas.addEventListener('lostpointercapture', () => {
-    drag = null;
-    resumeAfter = performance.now() + 1400;
-  });
+  function releasePointer(event) {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 1) {
+      const [id, pt] = pointers.entries().next().value;
+      drag = {id, x: pt.x, y: pt.y, yaw, pitch};
+    } else if (pointers.size === 0) {
+      drag = null;
+      resumeAfter = performance.now() + 1400;
+    }
+  }
+  canvas.addEventListener('lostpointercapture', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
   canvas.addEventListener('wheel', event => {
     event.preventDefault();
     zoom = Math.max(.82, Math.min(1.65, zoom * Math.exp(-event.deltaY * .001)));
@@ -155,6 +187,8 @@ export async function createScan(canvas, motion) {
       else {
         cancelAnimationFrame(app.frameRequestId);
         drag = null;
+        pinch = null;
+        pointers.clear();
       }
     }
   };

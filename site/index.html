@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AGENC">
+  <meta name="theme-color" content="#ffffff">
   <title>AGENC — Issue 001</title>
   <meta name="description" content="AGENC is a new-media publication you can’t download. Each issue ships as a USB key inside printed front matter — a magazine that refuses the feed. Issue 001, a senior project by Amir Gamble.">
   <meta name="author" content="Amir Gamble">
@@ -61,9 +65,18 @@
   <div id="shade" hidden></div>
   <div id="reader">
     <nav aria-label="Page controls" hidden>
-      <button aria-label="Close page" id="close" type="button" aria-keyshortcuts="Escape"></button>
-      <button aria-label="Previous page" id="previous" type="button" aria-keyshortcuts="ArrowLeft"></button>
-      <button aria-label="Next page" id="next" type="button" aria-keyshortcuts="ArrowRight"></button>
+      <div class="reader-bar reader-top">
+        <div class="reader-meta">
+          <span class="reader-index" id="reader-index">01 / 10</span>
+          <span class="reader-title" id="reader-title"></span>
+        </div>
+        <button aria-label="Close page" id="close" type="button" aria-keyshortcuts="Escape"></button>
+      </div>
+      <div class="reader-bar reader-bottom">
+        <button aria-label="Previous page" id="previous" type="button" aria-keyshortcuts="ArrowLeft"></button>
+        <div class="reader-dots" id="reader-dots" aria-label="Issue pages"></div>
+        <button aria-label="Next page" id="next" type="button" aria-keyshortcuts="ArrowRight"></button>
+      </div>
     </nav>
   </div>
 </body>

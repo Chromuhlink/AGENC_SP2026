@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>AGENC — Brand Reference</title>
   <meta name="description" content="Brand reference and credits for AGENC Issue 001 — typography, palette and the research behind the publication.">
   <meta property="og:type" content="website">
@@ -123,8 +124,10 @@
     const trigger = document.querySelector('#open-brand');
     const closeBtn = document.querySelector('#close-sheet');
 
+    const compactQuery = matchMedia('(max-width: 900px), (max-width: 1024px) and (orientation: portrait)');
+
     function fitRefs() {
-      if (innerWidth <= 800) {
+      if (compactQuery.matches) {
         refs.style.transform = '';
         return;
       }

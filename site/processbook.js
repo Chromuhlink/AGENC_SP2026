@@ -7,8 +7,10 @@ const caption = document.querySelector('#image-caption');
 const image = document.querySelector('#expanded-image');
 let current = 0;
 
+const compactQuery = matchMedia('(max-width: 900px), (max-width: 1024px) and (orientation: portrait)');
+
 function fitBook() {
-  if (innerWidth <= 800) {
+  if (compactQuery.matches) {
     book.style.transform = '';
     return;
   }

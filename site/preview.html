@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AGENC — Mobile &amp; iPad Preview</title>
+  <link rel="icon" href="art/intro.png">
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(art/board/inter.woff2) format("woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Areal;
+      src: url(art/board/areal-regular.woff2) format("woff2");
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #111113;
+      color: #f4f4f5;
+      font: 13px/1.35 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      height: 100dvh;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 10px 16px;
+      background: #18181b;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand strong {
+      font: 700 15px/1 Areal, Arial, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #3f3f46;
+      background: #27272a;
+      color: #e4e4e7;
+      font: 500 12px/1 Inter, sans-serif;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn:hover { background: #3f3f46; }
+    .btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    .routes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #141417;
+      border-bottom: 1px solid #242428;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .routes::-webkit-scrollbar { display: none; }
+
+    .route-label {
+      color: #71717a;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid #2e2e34;
+      background: transparent;
+      color: #d4d4d8;
+      font: 500 11.5px/1 Inter, sans-serif;
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: #52525b; color: #fff; }
+    .chip[aria-current="true"] {
+      background: #e4e4e7;
+      color: #09090b;
+      border-color: #e4e4e7;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px 24px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .device-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .device-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    .device-meta strong {
+      color: #f4f4f5;
+      font-weight: 600;
+    }
+
+    .bezel-wrap {
+      position: relative;
+      transform-origin: top center;
+    }
+
+    .bezel {
+      position: relative;
+      padding: 16px;
+      border-radius: 34px;
+      background: #09090b;
+      border: 2px solid #303036;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .bezel.phone {
+      padding: 14px;
+      border-radius: 46px;
+    }
+
+    .screen {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 20px;
+    }
+
+    .bezel.phone .screen {
+      border-radius: 34px;
+    }
+
+    .screen iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: #71717a;
+    }
+    .hint a { color: #d4d4d8; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <strong>AGENC · Mobile &amp; iPad Preview</strong>
+        <span>Interactive preview of <a href="index.html" style="color:#d4d4d8">Issue 001</a></span>
+      </div>
+      <div class="controls" role="group" aria-label="Device presets">
+        <button class="btn" data-mode="both" aria-pressed="true">iPad + iPhone</button>
+        <button class="btn" data-mode="ipad-air" aria-pressed="false">iPad Air (820×1180)</button>
+        <button class="btn" data-mode="ipad-mini" aria-pressed="false">iPad 4:3 (768×1024)</button>
+        <button class="btn" data-mode="iphone" aria-pressed="false">iPhone 15 Pro (393×852)</button>
+        <button class="btn" data-mode="ipad-land" aria-pressed="false">iPad Landscape (1024×768)</button>
+      </div>
+    </header>
+
+    <div class="routes" aria-label="Jump to section">
+      <span class="route-label">Jump:</span>
+      <button class="chip" data-url="index.html" aria-current="true">Grid</button>
+      <button class="chip" data-url="index.html#intro">01 Intro</button>
+      <button class="chip" data-url="index.html#cover">02 Cover</button>
+      <button class="chip" data-url="index.html#manifesto">03 Manifesto</button>
+      <button class="chip" data-url="index.html#contents">04 Contents</button>
+      <button class="chip" data-url="index.html#openai">05 OpenAI</button>
+      <button class="chip" data-url="index.html#gas">06 G.A.S.</button>
+      <button class="chip" data-url="index.html#headbangers">07 Headbangers</button>
+      <button class="chip" data-url="index.html#andboth">08 AND/BOTH</button>
+      <button class="chip" data-url="index.html#amir">09 Amir Online</button>
+      <button class="chip" data-url="index.html#end">10 End / Back</button>
+      <button class="chip" data-url="processbook.html">Processbook</button>
+      <button class="chip" data-url="references.html">Brand Reference</button>
+    </div>
+
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <script>
+    'use strict';
+
+    const PRESETS = {
+      'both': [
+        {name: 'iPad (4:3 Portrait)', w: 768, h: 1024, type: 'ipad'},
+        {name: 'iPhone 15 Pro', w: 393, h: 852, type: 'phone'}
+      ],
+      'ipad-air': [
+        {name: 'iPad Air Portrait', w: 820, h: 1180, type: 'ipad'}
+      ],
+      'ipad-mini': [
+        {name: 'iPad Portrait (3:4 native)', w: 768, h: 1024, type: 'ipad'}
+      ],
+      'iphone': [
+        {name: 'iPhone 15 Pro', w: 393, h: 852, type: 'phone'}
+      ],
+      'ipad-land': [
+        {name: 'iPad Landscape (Spatial Deck)', w: 1024, h: 768, type: 'ipad'}
+      ]
+    };
+
+    const stage = document.getElementById('stage');
+    const modeButtons = Array.from(document.querySelectorAll('.btn[data-mode]'));
+    const routeButtons = Array.from(document.querySelectorAll('.chip[data-url]'));
+
+    let currentMode = 'both';
+    let currentUrl = 'index.html';
+    let slots = [];
+
+    function renderMode(mode) {
+      currentMode = mode;
+      modeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      stage.replaceChildren();
+      slots = PRESETS[mode].map(device => {
+        const slot = document.createElement('div');
+        slot.className = 'device-slot';
+
+        const meta = document.createElement('div');
+        meta.className = 'device-meta';
+        meta.innerHTML = '<strong>' + device.name + '</strong><span>' + device.w + ' × ' + device.h + '</span><span class="scale-readout"></span>';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'bezel-wrap';
+
+        const bezel = document.createElement('div');
+        bezel.className = 'bezel ' + device.type;
+
+        const screen = document.createElement('div');
+        screen.className = 'screen';
+        screen.style.width = device.w + 'px';
+        screen.style.height = device.h + 'px';
+
+        const iframe = document.createElement('iframe');
+        iframe.title = device.name + ' preview';
+        iframe.src = currentUrl;
+
+        screen.append(iframe);
+        bezel.append(screen);
+        wrap.append(bezel);
+        slot.append(meta, wrap);
+        stage.append(slot);
+
+        return {device, slot, wrap, bezel, iframe, readout: meta.querySelector('.scale-readout')};
+      });
+      fitDevices();
+    }
+
+    function fitDevices() {
+      const rect = stage.getBoundingClientRect();
+      const padX = 48;
+      const padY = 48;
+      const gap = slots.length > 1 ? 32 : 0;
+      const availW = Math.max(200, rect.width - padX - gap * (slots.length - 1));
+      const availH = Math.max(200, rect.height - padY - 26);
+
+      const totalUnscaledW = slots.reduce((sum, s) => sum + (s.device.w + (s.device.type === 'phone' ? 32 : 36)), 0);
+      const maxUnscaledH = Math.max(...slots.map(s => s.device.h + (s.device.type === 'phone' ? 32 : 36)));
+      const scale = Math.min(1, availW / totalUnscaledW, availH / maxUnscaledH);
+
+      for (const s of slots) {
+        const pad = s.device.type === 'phone' ? 32 : 36;
+        const fullW = s.device.w + pad;
+        const fullH = s.device.h + pad;
+        s.wrap.style.width = fullW * scale + 'px';
+        s.wrap.style.height = fullH * scale + 'px';
+        s.bezel.style.width = fullW + 'px';
+        s.bezel.style.height = fullH + 'px';
+        s.bezel.style.transformOrigin = 'top left';
+        s.bezel.style.transform = 'scale(' + scale + ')';
+        s.readout.textContent = '· ' + Math.round(scale * 100) + '%';
+      }
+    }
+
+    function navigateAll(url) {
+      currentUrl = url;
+      routeButtons.forEach(c => c.setAttribute('aria-current', String(c.dataset.url === url)));
+      for (const s of slots) s.iframe.src = url;
+    }
+
+    modeButtons.forEach(btn => btn.addEventListener('click', () => renderMode(btn.dataset.mode)));
+    routeButtons.forEach(chip => chip.addEventListener('click', () => navigateAll(chip.dataset.url)));
+    window.addEventListener('resize', fitDevices);
+
+    renderMode(currentMode);
+  </script>
+</body>
+</html>

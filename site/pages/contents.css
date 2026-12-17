@@ -132,6 +132,7 @@ main img {
   justify-content: center;
   padding: 6px 14px;
   cursor: grab;
+  touch-action: none;
   font-family: "ABC Areal SemiMono", "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
   font-size: 30px;
